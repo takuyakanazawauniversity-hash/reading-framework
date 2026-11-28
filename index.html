@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#42694F"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="読書ノート"><title>Reading Framework v1.0</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2342694F'/%3E%3Crect x='9' y='8' width='14' height='17' rx='2' fill='%238AAF96'/%3E%3C/svg%3E"><style>:root{--bg:#F0EDE6;--card:#FAF9F5;--ink:#3D3530;--muted:#756D65;--sage:#8AAF96;--deep:#42694F;--line:#D8D2C8;--gold:#C4A46B;--terra:#B8746A;--pale:#E7EEE5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.8 system-ui,-apple-system,'Yu Gothic',sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:7px;padding:8px 13px}button:hover{background:var(--pale);border-color:var(--sage)}button:disabled{opacity:.5;cursor:wait}button.primary{background:var(--deep);border-color:var(--deep);color:white}button.small{font-size:11px;padding:5px 9px}.danger{color:#964E43}.quiet{background:transparent}.shell{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}aside{position:sticky;top:0;height:100vh;background:var(--ink);color:var(--bg);border-right:3px solid var(--sage);padding:30px 19px;display:flex;flex-direction:column;min-width:0}.brand{font-size:24px;font-weight:700;line-height:1.4}.brand small{display:block;font-size:10px;color:var(--sage);letter-spacing:.14em;margin:10px 0 35px}.nav{display:grid;gap:8px}.nav button{color:#D2CBC2;background:transparent;border:0;text-align:left;padding:13px 12px}.nav button b{font:11px monospace;color:var(--sage);margin-right:10px}.nav button.active{background:#ffffff12;box-shadow:inset 3px 0 var(--sage);color:white}.aside-note{margin-top:auto;border-top:1px solid #ffffff22;padding-top:20px;font-size:11px;color:#C4BDB4}.aside-note strong{font-size:15px;color:var(--sage)}.workspace{min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:16px 30px;background:#f0ede6f5;position:sticky;top:0;z-index:4}.top-title{font-size:12px}.status{font-size:11px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}main{max-width:1400px;padding:30px 32px 60px;margin:auto}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.17em;color:var(--deep)}h1{font-size:28px;line-height:1.4;letter-spacing:-.03em;margin:7px 0 10px}h2{font-size:17px;margin:0 0 16px}h3{font-size:14px;margin:0 0 10px}.lead{font-size:13px;color:var(--muted);margin:0 0 22px}.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:17px;box-shadow:0 8px 25px #3d353006}.panel.sage{border-top:3px solid var(--sage)}.panel.gold{border-top:3px solid var(--gold)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}.section-head h2{margin:0}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.full{grid-column:1/-1}.field{min-width:0;display:block}.field-label,.field>span:first-child{display:block;font-size:12px;font-weight:650;margin-bottom:6px}.badge{display:inline-block;font-weight:500;font-size:10px;line-height:1.65;padding:1px 7px;border-radius:30px;border:1px solid #CDDDCE;background:#EDF3EB;color:var(--deep);margin:2px 0 2px 6px;vertical-align:middle}.badge.extra{border-color:#DDCDAE;background:#F2ECDF;color:#7A653E}.hint{font-size:11px;font-weight:400;color:var(--muted);margin:5px 0 0}.field input:not([type=checkbox]),select,textarea{display:block;width:100%;min-width:0;border:1px solid var(--line);border-radius:7px;background:#F4F2EC;padding:9px 10px;outline:none}textarea{min-height:85px;resize:vertical;line-height:1.75}input:focus,textarea:focus,select:focus{background:white;border-color:var(--sage);box-shadow:0 0 0 3px #8aaf9620}button:focus-visible,summary:focus-visible{outline:3px solid var(--sage);outline-offset:3px}.notice{background:#C4A46B17;border-left:3px solid var(--gold);padding:10px 14px;border-radius:4px;font-size:12px;color:#78613B;margin:12px 0}.notice.sage{background:#8aaf9615;border-color:var(--sage);color:var(--deep)}details{border:1px solid var(--line);border-radius:8px;padding:12px 15px;margin-top:14px}summary{cursor:pointer;font-size:12px;font-weight:600}details[open]>summary{margin-bottom:14px}.item{padding:17px;border:1px solid var(--line);border-left:3px solid var(--sage);border-radius:9px;background:#F4F2EC;margin-bottom:14px}.item input,.item textarea,.item select{background:var(--card)}.item-head{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:14px}.item-id{color:var(--deep);font-size:11px;font-weight:700}.empty{padding:20px;border:1px dashed var(--line);border-radius:8px;text-align:center;color:var(--muted);font-size:12px}.multi{display:flex;flex-wrap:wrap;gap:7px}.multi label{font-size:11px;font-weight:400;display:flex;align-items:center;gap:5px;background:var(--pale);border-radius:6px;padding:4px 8px}.multi input{margin:0}.read{padding:13px 16px;border-left:3px solid var(--sage);background:var(--pale);border-radius:4px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 14px}.drop{text-align:center;cursor:pointer;padding:25px;border:1.5px dashed var(--sage);border-radius:9px;background:#8aaf960b}.drop strong{display:block;font-size:16px}.drop small{font-size:11px;color:var(--muted)}.drop.over,.drop:focus{outline:2px solid var(--sage);background:var(--pale)}.raw{white-space:pre-wrap;font:11px/1.7 monospace;max-height:280px;overflow:auto;color:var(--muted)}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}th{font-size:10px;color:var(--muted);font-weight:600;text-align:left;white-space:nowrap;padding:7px;border-bottom:1px solid var(--line)}td{vertical-align:top;border-bottom:1px solid var(--line);padding:7px;min-width:145px}td:first-child{min-width:65px}td:last-child{min-width:65px}td input{min-width:100px!important}td textarea{min-width:180px;min-height:70px}.matrix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}.quadrant{padding:12px;border-radius:8px;background:var(--pale);font-size:12px}.quadrant:nth-child(2){background:#C4A46B22}.quadrant:nth-child(3){background:#D8D2C855}.quadrant:nth-child(4){background:#B8746A15}.quadrant h3{font-size:12px}.report h2{border-bottom:1px solid var(--line);margin-top:26px;padding-bottom:7px}.report h3{margin-top:16px}.report p{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0 14px}.report .badge{font-size:9px}.warnings{padding-left:19px;font-size:12px}.warnings li{margin-bottom:7px}.view[hidden]{display:none}.checklabel{display:flex;gap:7px;align-items:center;font-size:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:20;background:var(--ink);color:white;border-left:4px solid var(--sage);padding:12px 18px;border-radius:8px;max-width:90vw;white-space:pre-wrap;font-size:12px}dialog{width:790px;max-width:94vw;max-height:90vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:23px}dialog::backdrop{background:#3d353070}dialog textarea{min-height:190px}footer{font-size:11px;color:var(--muted);margin-top:25px}body.loading:before{content:'ワークスペースを準備しています…';position:fixed;inset:0;background:var(--bg);z-index:100;display:grid;place-items:center}.legend-table td{min-width:100px}.legend-table td:first-child{font-weight:600;color:var(--deep)}@media(max-width:1000px){.shell{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;padding:17px 20px;border-right:0;border-bottom:3px solid var(--sage)}.brand{font-size:17px}.brand br,.brand small,.aside-note{display:none}.nav{display:flex;overflow:auto;margin-top:12px}.nav button{white-space:nowrap;font-size:12px;padding:8px 11px}.topbar{position:static;padding:14px 20px}main{padding:23px 20px}.grid.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:620px){.grid,.grid.three,.matrix{grid-template-columns:minmax(0,1fr)}.panel{padding:17px}.item{padding:13px}h1{font-size:24px}.toolbar button{font-size:11px}.field-label{line-height:1.9}}@media print{body{background:white}.shell{display:block}aside,.topbar,footer,.view:not(#view-output),#output-controls{display:none!important}#view-output{display:block!important}main{padding:0;max-width:none}.panel{border:0;box-shadow:none}.report h2,.report h3{break-after:avoid}.report p{break-inside:avoid}.badge{print-color-adjust:exact;-webkit-print-color-adjust:exact}.notice,.read,.quadrant{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+[hidden]{display:none!important} textarea{overflow-y:auto} .report{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+
+/* v5.2: small-screen labels and non-blocking status. */
+#storage-conflict{margin:10px 30px}#stored-projects{max-width:100%}
+.toast{position:static;pointer-events:none;bottom:auto;top:auto;left:auto;right:auto;transform:none;flex-basis:100%;max-width:100%;max-height:20vh;overflow:auto;font-size:12px;padding:6px 10px}
+@media(max-width:800px){.nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.nav button{white-space:normal;text-overflow:clip;overflow:visible;font-size:11px;line-height:1.5;min-height:48px;padding:6px 3px;text-align:center}.nav button b{display:block;margin:0}.toast{top:4px;font-size:11px;padding:5px 10px;right:6px}#storage-conflict{margin:10px 14px}}
+@media print{#storage-conflict,#toast{display:none!important}}
+
+/* Reading Framework additions */
+.inline{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600}.inline select{width:auto;max-width:300px;padding:7px 9px}
+.item-head select.mini,select.mini{width:auto;max-width:210px;font-size:11px;padding:4px 7px}
+.quick{display:grid;grid-template-columns:150px 170px 190px minmax(0,1fr) auto;gap:12px;align-items:end}.quick .qa-text textarea{min-height:60px}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:12px;margin-bottom:8px}
+.report h5{font-size:13px;margin:14px 0 4px}.report h4{font-size:14px;margin:18px 0 6px}
+.table-scroll td select{min-width:110px}
+@media(max-width:1000px){.quick,.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.quick .qa-text{grid-column:1/-1}}
+@media(max-width:620px){.quick,.filters{grid-template-columns:minmax(0,1fr)}.inline{width:100%}.inline select{max-width:none;flex:1}}
+</style></head><body class="loading"><div class="shell"><aside><div class="brand">Reading<br/> Framework<small>READING NOTE WORKSPACE / V1.0</small></div><nav aria-label="作業画面" class="nav"><button class="active" data-view="define"><b>01</b>本の定義</button><button data-view="input"><b>02</b>抜き書き・メモ</button><button data-view="analyze"><b>03</b>理解・判断・実行</button><button data-view="output"><b>04</b>アウトプット</button></nav><div class="aside-note"><strong>主張と解釈を、混ぜない。</strong><p>著者の記述と自分の考えを分ける。<br/>主張と、成り立つ条件を分ける。<br/>実行と、効果の確認を分ける。</p><p>緑：5W1Hの問い<br/>金：判断・前提などの補助概念</p></div></aside><div class="workspace"><header class="topbar"><div class="top-title">読書ノート v1.0 ／ <span id="project-name">新しい本</span><br/><span class="status" id="save-status">端末内保存：確認中</span><br/><span class="status" id="json-status">JSON：未書出し</span></div><div class="toolbar"><label class="inline">対象の本 <select id="book-select" aria-label="対象の本"></select></label><button id="add-book">＋ 新しい本</button><button id="settings-btn">保存設定</button><button id="backup-btn">JSON保存</button><button id="restore-btn">JSON復元</button></div><div class="toast" hidden="" id="toast" role="status"></div></header><div class="notice" hidden="" id="storage-conflict" role="status">他のタブで同じ読書ノートが更新または削除されたため、自動保存を停止しました。画面の編集内容は保持しています。JSON保存で書き出すか、最新を開き直してください。<div class="toolbar"><button id="reload-latest">保存済みの最新を開く</button></div></div><main>
+<section class="view" id="view-define"><div class="eyebrow">01 / DEFINE</div><h1>読む前に、問い・期待・範囲を置く。</h1><p class="lead">読書の前に「何を知りたいか」「今どこまで分かっているか」を残します。読後に何が変わったかを確かめる基準になります。対応しない概念には金色の補助ラベルを付け、無理に分類しません。</p><details class="panel" id="legend"><summary>5W1H対応表・入力前の確認ガイド（任意）</summary><div id="legend-content"></div><p class="hint">記入数・網羅率を理解度や品質とはみなしません。必要な問いだけ使ってください。</p></details>
+<div id="define-all"></div>
+<div id="define-one">
+<div class="panel sage"><div class="section-head"><h2>書誌・読書の状態</h2><button class="small quiet" data-jump-all="1">本の一覧へ</button></div><div class="grid" id="book-bib"></div></div>
+<div class="panel sage"><h2>問い・目的・読む前の理解</h2><div class="grid" id="book-core"></div></div>
+<div class="panel gold"><div class="section-head"><h2>読書の成果指標 <span class="badge">What：評価対象</span><span class="badge">How：測定</span><span class="badge extra">補助：How much・基準</span></h2><button data-add="metrics">＋ 指標</button></div><p class="hint" style="margin-bottom:14px">「読んだ」ではなく「何ができる・説明できるようになれば意味があったか」を数値や行動で置きます。現状値・目標値・判定条件・確認方法を一元管理し、自動の合否判定は行いません。</p><div id="metrics"></div></div>
+<div class="panel"><h2>範囲・条件・前提</h2><div class="grid" id="book-boundary"></div><div class="notice sage"><strong>範囲</strong>＝どこまで読むか。<strong>制約</strong>＝守るべき制限（期限・時間）。<strong>前提</strong>＝読みを成立させるために置く条件。著者が置いている前提と、自分が置いている前提は区別します。</div><details id="assumptions-details"><summary>前提条件の表 <span class="badge extra">補助：前提</span>（任意）</summary><p class="hint" style="margin-bottom:14px">「自分の前提」は読み手が置いている条件（例：自社の使用条件は本の想定と同じ）。「著者の前提」は主張が成り立つために著者が置いている条件です。</p><div id="assumptions"></div><button class="small" data-add="assumptions">＋ 前提</button></details></div>
+</div></section>
+<section class="view" hidden="" id="view-input"><div class="eyebrow">02 / INPUT</div><h1>根拠と、使える条件を残す。</h1><p class="lead">原文の引用・著者の要約・自分の考えを区別して書き留めます。自分への示唆は、著者の主張とは別欄です。</p>
+<div class="panel sage"><div class="section-head"><h2>クイック追加</h2></div><div class="quick"><label class="field"><span class="field-label">ページ・位置<span class="badge">Where：出典</span></span><input id="qa-page" type="text" placeholder="例：p.42 ／ 3章"/></label><label class="field"><span class="field-label">種類<span class="badge">What：内容</span></span><select id="qa-kind"></select></label><label class="field"><span class="field-label">区分<span class="badge">Who：誰の言葉か</span></span><select id="qa-origin"></select></label><label class="field qa-text"><span class="field-label">短い引用／メモ</span><textarea id="qa-text" placeholder="原文は短く。Ctrl+Enter（Mac：Cmd+Enter）で追加"></textarea></label><button class="primary" id="qa-add">追加</button></div><p class="hint">「著者の記述（引用）」は引用欄、それ以外は自分の言葉の欄に入ります。詳細（条件・示唆・関連）は追加後のカードで記入します。</p></div>
+<div class="panel"><div class="section-head"><h2>抜き書き・メモ</h2><button data-add="notes">＋ 空のカード</button></div><div class="filters"><label class="field"><span class="field-label">検索</span><input id="f-text" type="search" placeholder="引用・メモ・タグ"/></label><label class="field"><span class="field-label">種類</span><select id="f-kind"></select></label><label class="field"><span class="field-label">区分</span><select id="f-origin"></select></label><label class="field"><span class="field-label">原本照合</span><select id="f-ver"></select></label><label class="field"><span class="field-label">並び順</span><select id="f-sort"><option value="input">入力順</option><option value="page">ページ順</option><option value="imp">重要度順</option></select></label></div><div class="status" id="note-count"></div></div>
+<div id="notes"></div></section>
+<section class="view" hidden="" id="view-analyze"><div class="eyebrow">03 / ANALYZE → DECIDE → ACT</div><h1>主張を点検し、使うかを決める。</h1><p class="lead">Whyは「読む目的」「著者の根拠」「取り入れる理由」を区別します。著者の主張が成り立つ条件と、自分の文脈で成り立つ条件も分けて管理します。</p>
+<div class="panel sage"><h2>共通の出発点 <span class="badge extra">参照のみ</span></h2><div class="read" id="context"></div><button class="small" data-jump="define">本の定義を編集</button></div>
+<div class="panel" id="overview-panel"><details open="" style="margin-top:0"><summary>本の全体像・読後の変化 <span class="badge">What・How：理解</span></summary><div class="grid" id="book-overview" style="margin-top:14px"></div></details></div>
+<div class="panel gold"><div class="section-head"><h2>著者の主張の点検 <span class="badge">What：主張</span><span class="badge">Why：根拠</span><span class="badge extra">補助：成立条件</span></h2><button data-add="claims">＋ 主張</button></div><p class="hint" style="margin-bottom:14px">主張ごとに、根拠・著者の前提・反証や限界・自分の文脈での成立条件を確認します。確度は見立てで、原本の確認の代わりにはなりません。</p><div id="claims"></div></div>
+<div class="panel"><div class="section-head"><h2>他の資料・経験との比較 <span class="badge">What・Where・When：切り分け</span></h2><button data-add="comparisons">＋ 比較行</button></div><p class="hint" style="margin-bottom:14px">一致と相違を並べます。未確認を「相違なし」の証明とは扱いません。</p><div id="comparisons"></div></div>
+<div class="panel"><div class="section-head"><h2>課題 <span class="badge">What：乗り越えること</span></h2><button data-add="challenges">＋ 課題</button></div><div id="challenges"></div></div>
+<div class="panel gold"><div class="section-head"><h2>取り入れる判断・トレードオフ <span class="badge">Why：取り入れる理由</span></h2><button data-add="decisions">＋ 判断記録</button></div><p class="hint" style="margin-bottom:14px">判断が依存する主張・前提を選択し、崩れた場合の見直し条件を残します。本文の再入力は不要です。</p><div id="decisions"></div></div>
+<div class="panel sage"><div class="section-head"><h2>実行・試行・効果確認 <span class="badge">How：具体策</span><span class="badge">When：実行時期</span></h2><button data-add="actions">＋ 実行項目</button></div><details><summary>重要度×緊急度（自動表示） <span class="badge extra">補助：優先判断</span></summary><div class="matrix" id="matrix"></div></details><div id="actions" style="margin-top:14px"></div></div></section>
+<section class="view" hidden="" id="view-output"><div id="output-controls"><div class="eyebrow">04 / OUTPUT</div><h1>引用・解釈・判断を、まとめて出力。</h1><p class="lead">要点版には目的・主張・重要メモ・判断・実行を含めます。詳細版にはすべてのメモと比較を追加します。</p><div class="panel"><div class="toolbar"><label class="field"><span>出力範囲 <span class="badge extra">補助：表示設定</span></span><select id="report-mode"><option value="brief">要点版</option><option value="full">詳細版</option></select></label><label class="field"><span>対象 <span class="badge extra">補助：表示設定</span></span><select id="report-scope"><option value="current">表示中の本のみ</option><option value="all">すべての本</option></select></label><button id="copy-md">Markdownコピー</button><button class="primary" id="save-md">Markdown保存</button><button id="copy-ai">AI要約用プロンプトをコピー</button><button id="print-report">印刷／PDF保存</button><label class="checklabel"><input id="output-tags" type="checkbox"/>出力に5W1Hラベルを付ける（任意）</label><label class="checklabel" hidden="" id="empty-option"><input id="include-empty" type="checkbox"/>未記入カードも含める（詳細版のみ）</label></div><details><summary>CSV連携（任意）</summary><div class="toolbar"><button id="note-csv">抜き書き・メモCSV</button><button id="claim-csv">主張の点検CSV</button><button id="action-csv">実行計画CSV</button></div><p class="hint">UTF-8 BOM付き。Notionの読書ノート／抜き書きDB、Excelなどに取り込めます。数式注入につながる先頭文字はエスケープします。</p></details><details hidden="" id="warning-panel"><summary>重要な整合性チェック <span id="warning-count"></span></summary><ul class="warnings" id="warnings"></ul><p class="hint">参照切れ・日付の矛盾・不成立などの前提に依存する判断のみ確認します。単なる空欄は警告しません。内容の正しさや合否は自動判定しません。</p></details></div></div><article class="panel report" id="report"></article></section>
+<footer>Reading Framework v1.0 ／ Thinking Framework v5.2.1の構成・配色を継承 ／ Cloud Dancer #F0EDE6 · Charcoal #3D3530 · Sage #8AAF96 ／ ローカル手動整理ツール</footer></main></div></div>
+<input accept="application/json,.json" hidden="" id="json-file" type="file"/>
+<dialog id="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title">確認</h2><p id="confirm-message" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><div class="toolbar"><button class="primary" id="confirm-ok">実行する</button><button id="confirm-cancel">キャンセル</button></div></dialog>
+<dialog id="settings" aria-labelledby="settings-title"><div class="section-head"><h2 id="settings-title">保存・プライバシー設定</h2><button data-close="settings">閉じる</button></div><label class="checklabel"><input id="save-enabled" type="checkbox"/>入力をこのブラウザに自動保存する（IndexedDB・初期設定ON）</label><div class="notice" hidden id="idb-unavailable">この表示環境では端末内保存を使えません（埋め込み表示・プライベートモードなど）。入力内容は「JSON保存」で書き出してください。HTMLをブラウザで直接開くと使える場合があります。</div><p class="hint">通信は行わず、入力はこのブラウザ内にだけ保存されます。共有端末では自動保存をOFFにし、JSONで管理してください。ブラウザやHTMLの場所を変えると保存領域が変わる場合があります。</p><div class="notice">保存OFFは自動保存の停止のみで、すでに保存した内容は消えません。削除は下のボタンから行います。保存完了はダウンロード先でも確認してください。JSONは schemaVersion: 1 の同形式に対応します。</div><button class="danger" id="delete-stored">端末内保存だけ削除</button></dialog>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id),
+  clone = (x) => structuredClone(x),
+  uid = () => crypto.randomUUID?.() || "id-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+const str = (x) => (typeof x === "string" ? x : ""),
+  filled = (x) => str(x).trim().length > 0,
+  esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+/* ---------- 定数 ---------- */
+const groups = ["metrics", "assumptions", "notes", "claims", "comparisons", "challenges", "decisions", "actions"];
+const allGroups = ["books", ...groups];
+const prefix = { books: "B", metrics: "M", assumptions: "P", notes: "N", claims: "C", comparisons: "I", challenges: "G", decisions: "D", actions: "A" };
+const KIND = ["主張・結論", "根拠・データ", "概念・定義", "How-to・手順", "事例・具体例", "事実・数値", "疑問・違和感", "反論・限界", "その他"];
+const ORIGIN = ["著者の記述（引用）", "著者の記述（要約）", "自分の考え"];
+const IMP = ["高", "中", "低"];
+const VERIF = ["未照合", "照合済み", "追加確認が必要"];
+const REL = ["補足", "支持", "反証・対立", "具体例", "因果", "対比", "定義"];
+const CLAIM_ST = ["未検討", "妥当", "条件付きで妥当", "疑問あり", "反証あり"];
+const EFFECT = ["未確認", "確認中", "効果あり", "効果限定的", "効果なし", "判定不能"];
+const BOOK_STATUS = ["積読", "読書中", "読了", "再読予定", "中断"];
+
+const templates = {
+  books: () => ({ title: "", author: "", publisher: "", year: "", isbn: "", genre: "", format: "紙", status: "読書中", startDate: "", endDate: "",
+    purpose: "", question: "", prior: "", unknowns: "", target: "", scope: "", constraints: "", context: "",
+    authorQuestion: "", authorClaim: "", structure: "", summary: "", change: "", blind: "", value: "未評価", valueReason: "" }),
+  metrics: () => ({ bookId: "", name: "", current: "", target: "", unit: "", criterion: "", method: "", due: "" }),
+  assumptions: () => ({ bookId: "", side: "自分の前提", statement: "", evidence: "", status: "未確認", impact: "" }),
+  notes: () => ({ bookId: "", kind: "主張・結論", origin: "著者の記述（要約）", page: "", chapter: "", quote: "", paraphrase: "", conditions: "", implication: "", question: "", tags: "", importance: "中", verification: "未照合", relatedNoteIds: [], relationType: "補足", relationMemo: "" }),
+  claims: () => ({ bookId: "", claim: "", noteIds: [], evidence: "", assumptionIds: [], counter: "", applicability: "", status: "未検討", confidence: "未評価", reason: "", chain: "" }),
+  comparisons: () => ({ bookId: "", dimension: "主張", thisBook: "", other: "", otherRef: "", difference: "" }),
+  challenges: () => ({ bookId: "", title: "", claimIds: [] }),
+  decisions: () => ({ bookId: "", title: "", status: "検討中", date: "", criteria: "", options: "", chosen: "", rationale: "", risks: "", trigger: "", claimIds: [], assumptionIds: [], challengeIds: [] }),
+  actions: () => ({ bookId: "", task: "", check: "", kind: "実践・試行", challengeId: "", claimId: "", decisionId: "", noteId: "", metricId: "", start: "", due: "", completed: "", importance: "高", urgency: "低", status: "未着手", result: "", effectStatus: "未確認", effectNote: "" }),
+};
+function newItemIn(s, g) {
+  const n = Math.max(s.counters[g] || 0, 0, ...s[g].map((x) => parseInt(x.ref?.slice(1), 10) || 0)) + 1;
+  s.counters[g] = n;
+  return { id: uid(), ref: prefix[g] + n, ...templates[g]() };
+}
+const blank = () => {
+  const s = { app: "reading-framework", schemaVersion: 1, libraryId: uid(), settings: { saveEnabled: true }, counters: {}, currentBookId: "" };
+  allGroups.forEach((g) => (s[g] = []));
+  const b = newItemIn(s, "books"); s.books.push(b); s.currentBookId = b.id;
+  return s;
+};
+
+/* ---------- 状態 ---------- */
+let state = blank(), view = "define", mode = "brief", scopeMode = "current", showOutputTags = false, includeEmpty = false,
+  dirty = false, revision = 0, saveTimer, toastTimer, epoch = 0, queue = Promise.resolve();
+let lastExport = null, localSavedAt = null, localPhase = "off", baseVersion = 0, storageConflict = false, idbUnavailable = false;
+const writerId = uid();
+const filters = { text: "", kind: "", origin: "", ver: "", sort: "input" };
+
+const find = (g, id) => state[g].find((o) => o.id === id);
+const refOf = (g, id) => find(g, id)?.ref || "参照先なし";
+const curBook = () => state.books.find((b) => b.id === state.currentBookId) || null;
+const bookShort = (id) => { const b = state.books.find((x) => x.id === id); return b ? b.ref + "：" + (b.title || "無題").slice(0, 14) : "本なし"; };
+const scoped = (g) => (state.currentBookId ? state[g].filter((o) => o.bookId === state.currentBookId) : state[g]);
+const badge = (t) => `<span class="badge${/^(補助|未確認|判断|前提|制約)/.test(t) ? " extra" : ""}">${esc(t)}</span>`;
+const label = (text, tags = []) => esc(text) + (tags.length ? tags.map(badge).join("") : "");
+const f = (title, html, tags = [], full = false, hint = "") =>
+  `<div class="field${full ? " full" : ""}"><span class="field-label">${label(title, tags)}</span>${html}${hint ? `<p class="hint">${esc(hint)}</p>` : ""}</div>`;
+const keyLabels = { name: "指標", current: "現状値", target: "目標値", unit: "単位", criterion: "判定条件", method: "確認方法", due: "期限", statement: "前提条件", evidence: "根拠", status: "状態", impact: "影響", side: "区分",
+  kind: "種類", origin: "区分", page: "ページ", chapter: "章・節", quote: "引用", paraphrase: "自分の言葉", conditions: "条件・限界", implication: "示唆", question: "疑問", tags: "タグ", importance: "重要度", verification: "原本照合",
+  relatedNoteIds: "関連メモ", relationType: "関係の種類", relationMemo: "関係メモ", claim: "主張", noteIds: "根拠メモ", assumptionIds: "前提", counter: "反証・限界", applicability: "自分の文脈での成立条件", confidence: "確度", reason: "判断理由", chain: "なぜのつながり",
+  dimension: "観点", thisBook: "この本", other: "他の資料・経験", otherRef: "出典", difference: "違い", title: "タイトル", claimIds: "関連する主張", date: "判断日", criteria: "判断基準", options: "候補", chosen: "採用案", rationale: "理由", risks: "リスク", trigger: "見直し条件", challengeIds: "関連課題",
+  task: "作業内容", check: "完了判定", challengeId: "関連課題", claimId: "関連する主張", decisionId: "関連判断", noteId: "関連メモ", metricId: "成果指標", start: "開始日", completed: "完了日", urgency: "緊急度", result: "結果", effectStatus: "効果確認", effectNote: "効果確認の根拠", bookId: "所属する本" };
+const att = (g, o, k) => `data-group="${g}" data-id="${esc(o.id)}" data-key="${k}" aria-label="${esc((o.ref || "") + " " + (keyLabels[k] || k))}"`;
+const input = (g, o, k, type = "text", ph = "") => `<input ${att(g, o, k)} type="${type}" value="${esc(o[k])}" placeholder="${esc(ph)}">`;
+const area = (g, o, k, ph = "") => `<textarea ${att(g, o, k)} placeholder="${esc(ph)}">${esc(o[k])}</textarea>`;
+const select = (g, o, k, values) =>
+  `<select ${att(g, o, k)}>${(o[k] && !values.includes(o[k]) ? [o[k], ...values] : values).map((v) => `<option value="${esc(v)}"${o[k] === v ? " selected" : ""}>${esc(v)}</option>`).join("")}</select>`;
+const caption = (o) => o.title || o.statement || o.claim || o.task || o.name || (o.paraphrase || o.quote ? (o.page ? o.page + " " : "") + (o.paraphrase || o.quote) : "") || "未記入";
+const optText = (o, owner) => o.ref + (owner && o.bookId && o.bookId !== owner.bookId ? "［" + bookShort(o.bookId) + "］" : "") + "：" + caption(o).slice(0, 45);
+function targetsFor(g, o, target) {
+  return state[target].filter((x) => (g === "notes" && target === "notes" ? x.id !== o.id : x.bookId === o.bookId));
+}
+function linked(g, o, k, target) {
+  const missing = o[k] && !find(target, o[k]);
+  return `<select data-link-target="${target}" ${att(g, o, k)}><option value="">未選択／該当なし</option>${missing ? `<option value="${esc(o[k])}" selected>参照先なし（要修正）</option>` : ""}${targetsFor(g, o, target).map((x) => `<option value="${esc(x.id)}"${o[k] === x.id ? " selected" : ""}>${esc(optText(x, o))}</option>`).join("")}</select>`;
+}
+function multi(g, o, k, target) {
+  const missing = o[k].filter((id) => !find(target, id));
+  return `<div class="multi" data-link-target="${target}" data-owner-group="${g}" data-owner-id="${esc(o.id)}" data-owner-key="${k}">${targetsFor(g, o, target).map((x) => `<label><input type="checkbox" ${att(g, o, k)} data-multi value="${esc(x.id)}"${o[k].includes(x.id) ? " checked" : ""}>${esc(x.ref + " " + caption(x).slice(0, 28))}</label>`).join("") || '<span class="hint">紐付け対象がまだありません。</span>'}${missing.map((id) => `<label><input type="checkbox" ${att(g, o, k)} data-multi value="${esc(id)}" checked>参照先なし（解除可）</label>`).join("")}</div>`;
+}
+const bookSelect = (g, o) =>
+  `<select class="mini" ${att(g, o, "bookId")}>${state.books.map((b) => `<option value="${esc(b.id)}"${o.bookId === b.id ? " selected" : ""}>${esc(b.ref + "：" + (b.title || "無題").slice(0, 20))}</option>`).join("")}</select>`;
+const head = (g, o, name) =>
+  `<div class="item-head"><span class="item-id">${esc(o.ref)} ／ ${name}${state.currentBookId ? "" : " ／ " + esc(bookShort(o.bookId))}</span><span class="toolbar">${bookSelect(g, o)}<button class="small danger quiet" data-delete="${g}" data-id="${esc(o.id)}">削除</button></span></div>`;
+const empty = (s) => `<div class="empty">${esc(s)}</div>`;
+
+function toast(m) { $("toast").textContent = m; $("toast").hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => ($("toast").hidden = true), 5500); }
+function headline() {
+  const b = curBook();
+  $("project-name").textContent = b ? b.title || "新しい本" : "すべての本（" + state.books.length + "冊）";
+}
+const displayTime = (t) => new Date(t).toLocaleString("ja-JP", { hour12: false });
+function updateSaveStatus() {
+  const on = state.settings.saveEnabled;
+  const local = idbUnavailable ? "この環境では利用不可（JSON保存を使用）" : storageConflict ? "競合のため自動保存を停止" : !on ? "OFF" :
+    localPhase === "pending" ? "保存待ち…" : localPhase === "saving" ? "保存中…" : localPhase === "error" ? "保存失敗（JSON書出しを利用できます）" :
+    localSavedAt ? "保存済み " + displayTime(localSavedAt) : "ON";
+  $("save-status").textContent = "端末内保存：" + local;
+  $("json-status").textContent = lastExport ? "JSON：書出し開始 " + displayTime(lastExport.at) + (lastExport.revision !== revision ? " ／ その後に編集あり" : "") : "JSON：未書出し";
+  $("storage-conflict").hidden = !storageConflict;
+}
+function touch() {
+  revision++; dirty = true; headline(); clearTimeout(saveTimer);
+  if (state.settings.saveEnabled && !storageConflict && !idbUnavailable) { localPhase = "pending"; saveTimer = setTimeout(saveLocal, 400); }
+  updateSaveStatus();
+}
+
+/* ---------- 静的フィールド ---------- */
+// [key, title, tags, placeholder, type, full, options]
+const bibFields = [
+  ["title", "タイトル", ["What：本"], "", "input", true],
+  ["author", "著者・訳者", ["Who：著者"], "", "input"],
+  ["publisher", "出版社・レーベル", ["Where：出版"], "", "input"],
+  ["year", "出版年・版", ["When：出版"], "例：2021年 第2版", "input"],
+  ["isbn", "ISBN・URL", ["Where：情報源"], "", "input"],
+  ["genre", "ジャンル", ["What：分野"], "例：ビジネス／技術書／哲学", "input"],
+  ["format", "形態", ["補助：媒体"], "", "select", false, ["紙", "電子書籍", "音声", "図書館", "その他"]],
+  ["status", "読書状態", ["補助：状態"], "", "select", false, BOOK_STATUS],
+  ["startDate", "読み始め", ["When：開始"], "", "date"],
+  ["endDate", "読了日", ["When：完了"], "", "date"],
+];
+const coreFields = [
+  ["purpose", "背景・読む目的", ["Why：読む目的"], "今読む理由と、得たい価値。経緯（過去の出来事）や著者の主張とは区別。", "area", true],
+  ["question", "この本で解きたい問い", ["What：中心の問い"], "例：精密減速機の寿命を、潤滑の観点からどう見積もるか", "area", true],
+  ["prior", "読む前の理解・仮説", ["What：現状認識"], "今の自分の理解。事実・推測・思い込みを区別して書く。読後の変化の比較に使います。", "area"],
+  ["unknowns", "不明点・確認したいこと", ["未確認：問い"], "まだ分からないこと。置いて進める仮定は前提条件の表へ。", "area"],
+  ["target", "読み終えた時の目指す状態", ["What：To-Be"], "できるようになりたいこと・説明できるようになりたいこと。数値基準は指標表へ。", "area", true],
+];
+const boundFields = [
+  ["scope", "読む範囲（対象／対象外）", ["Where：範囲"], "全体／特定の章／飛ばす部分。扱わないことも明記。", "area"],
+  ["constraints", "制約条件", ["制約：守るべき制限"], "読書時間、期限、再読の回数、持ち出し制限など。", "area"],
+  ["context", "関係する案件・人・資料", ["Who・Where：関係先"], "この本が影響する案件、一緒に読む人、併読する資料。", "area", true],
+];
+const overviewFields = [
+  ["authorQuestion", "著者の核心の問い", ["What：問い"], "著者はこの本で何に答えようとしているか。", "area"],
+  ["authorClaim", "著者の主張・結論", ["What：結論"], "自分の解釈ではなく、本が述べていること。", "area"],
+  ["structure", "章立て・論の流れ・構造", ["How：関係・仕組み"], "章→章のつながり、論の前提と帰結。", "area"],
+  ["summary", "要約（自分の言葉で）", ["What：全体像"], "全体像を短く。引用の羅列にしない。", "area"],
+  ["change", "読む前→後で変わった理解", ["What・When：変化"], "「読む前の理解」と比べて何が変わったか／変わらなかったか。", "area"],
+  ["blind", "暗黙の思い込み（疑う対象）", ["補助：メンタルモデル"], "例：「大量のデータがあれば結論が出るはず」。正式な前提は前提条件の表へ。", "area"],
+  ["value", "この本の活用価値", ["判断：活用可否"], "", "select", false, ["未評価", "再読したい", "部分的に有用", "参考程度", "合わなかった"]],
+  ["valueReason", "評価理由", ["Why：評価理由"], "", "area"],
+];
+function bookField(spec) {
+  const b = curBook(); if (!b) return "";
+  const [k, title, tags, ph, type, full, opts] = spec;
+  const attrs = `data-bookkey="${k}" aria-label="${esc(title)}"`;
+  let el;
+  if (type === "area") el = `<textarea ${attrs} placeholder="${esc(ph)}">${esc(b[k])}</textarea>`;
+  else if (type === "select") el = `<select ${attrs}>${(b[k] && !opts.includes(b[k]) ? [b[k], ...opts] : opts).map((v) => `<option value="${esc(v)}"${b[k] === v ? " selected" : ""}>${esc(v)}</option>`).join("")}</select>`;
+  else el = `<input ${attrs} type="${type === "date" ? "date" : "text"}" value="${esc(b[k])}" placeholder="${esc(ph)}">`;
+  return f(title, el, tags, full);
+}
+function buildLegend() {
+  const data = [
+    ["What", "何を問う・何が書かれている・何を目指すか", "核心の問い、主張、概念、読後の目標"],
+    ["Why", "なぜ読む／なぜ著者はそう言う／なぜ取り入れるか", "読む目的、著者の根拠、取り入れる理由（区別）"],
+    ["Who", "誰が・誰に", "著者、読者、一緒に読む人、関係先"],
+    ["When", "いつ・いつまで・これまで", "出版年、読んだ時期、期限、判断日"],
+    ["Where", "どこで・どこまで・どの資料から", "ページ・章、読む範囲、適用範囲、出典"],
+    ["How", "どのように論じ・確かめ・活用するか", "論証の方法、確認方法、活用方針、施策"],
+    ["補助概念", "6つの問いとは別に表示", "前提、制約、判断、評価、How much"],
+  ];
+  $("legend-content").innerHTML = '<div class="table-scroll"><table class="legend-table"><thead><tr><th>問い</th><th>確認する意味</th><th>該当する項目</th></tr></thead><tbody>' + data.map((r) => "<tr>" + r.map((c) => "<td>" + esc(c) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>";
+}
+function buildStatic() {
+  buildLegend();
+  $("qa-kind").innerHTML = KIND.map((v) => `<option>${esc(v)}</option>`).join("");
+  $("qa-origin").innerHTML = ORIGIN.map((v) => `<option>${esc(v)}</option>`).join("");
+  $("f-kind").innerHTML = `<option value="">すべて</option>` + KIND.map((v) => `<option>${esc(v)}</option>`).join("");
+  $("f-origin").innerHTML = `<option value="">すべて</option>` + ORIGIN.map((v) => `<option>${esc(v)}</option>`).join("");
+  $("f-ver").innerHTML = `<option value="">すべて</option>` + VERIF.map((v) => `<option>${esc(v)}</option>`).join("");
+  $("f-kind").value = filters.kind; $("f-origin").value = filters.origin; $("f-ver").value = filters.ver; $("f-sort").value = filters.sort;
+}
+function renderBookSelect() {
+  $("book-select").innerHTML = state.books.map((b) => `<option value="${esc(b.id)}"${b.id === state.currentBookId ? " selected" : ""}>${esc(b.ref + "：" + (b.title || "無題").slice(0, 28))}</option>`).join("") +
+    `<option value=""${state.currentBookId ? "" : " selected"}>すべての本（一覧・横断）</option>`;
+}
+function renderDefine() {
+  const b = curBook();
+  $("define-all").hidden = !!b; $("define-one").hidden = !b;
+  if (!b) {
+    $("define-all").innerHTML = `<div class="panel sage"><div class="section-head"><h2>本の一覧</h2><button data-add-book="1">＋ 新しい本</button></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>タイトル</th><th>著者</th><th>状態</th><th>メモ</th><th>主張</th><th>実行</th><th></th></tr></thead><tbody>${state.books.map((x) => `<tr><td><span class="item-id">${esc(x.ref)}</span></td><td>${esc(x.title || "無題")}</td><td>${esc(x.author)}</td><td>${esc(x.status)}</td><td>${state.notes.filter((n) => n.bookId === x.id).length}</td><td>${state.claims.filter((n) => n.bookId === x.id).length}</td><td>${state.actions.filter((n) => n.bookId === x.id).length}</td><td><button class="small" data-open-book="${esc(x.id)}">開く</button> <button class="small danger quiet" data-delete-book="${esc(x.id)}">削除</button></td></tr>`).join("")}</tbody></table></div><p class="hint">本を開くと書誌・目的・前提を編集できます。メモ・主張・実行の数は入力内容の件数で、理解度や進捗を示すものではありません。</p></div>`;
+    return;
+  }
+  $("book-bib").innerHTML = bibFields.map(bookField).join("");
+  $("book-core").innerHTML = coreFields.map(bookField).join("");
+  $("book-boundary").innerHTML = boundFields.map(bookField).join("");
+}
+function renderOverview() {
+  const b = curBook();
+  $("overview-panel").hidden = !b;
+  if (b) $("book-overview").innerHTML = overviewFields.map(bookField).join("");
+}
+function renderContext() {
+  const b = curBook();
+  if (!b) { $("context").textContent = "本を選択すると、問い・目的・目指す状態をここに参照表示します。（すべての本を表示中）"; return; }
+  $("context").textContent = [`本：${b.title || "未記入"}${b.author ? "（" + b.author + "）" : ""}`, `問い：${b.question || "未記入"}`, `目的：${b.purpose || "未記入"}`, `目指す状態：${b.target || "未記入"}`].join("\n");
+}
+
+/* ---------- 一覧の描画 ---------- */
+const backText = (lines) => lines.filter(Boolean).join("\n");
+function noteBack(n) {
+  return backText([
+    ...state.claims.filter((c) => c.noteIds.includes(n.id)).map((c) => `根拠として使用：${c.ref}：${(c.claim || "未記入").slice(0, 40)}`),
+    ...state.notes.filter((x) => x.relatedNoteIds.includes(n.id)).map((x) => `関連メモから参照：${x.ref}`),
+    ...state.actions.filter((a) => a.noteId === n.id).map((a) => `実行項目：${a.ref}：${(a.task || "未記入").slice(0, 40)}`),
+  ]) || "このメモを参照する主張・メモ・実行項目はまだありません。";
+}
+function claimBack(c) {
+  return backText([
+    ...state.decisions.filter((d) => d.claimIds.includes(c.id)).map((d) => `判断：${d.ref}：${d.title || "未記入"} ／ ${d.status}`),
+    ...state.challenges.filter((x) => x.claimIds.includes(c.id)).map((x) => `課題：${x.ref}：${(x.title || "未記入").slice(0, 40)}`),
+    ...state.actions.filter((a) => a.claimId === c.id).map((a) => `実行：${a.ref} ／ ${a.status} ／ 効果確認：${a.effectStatus}`),
+  ]) || "この主張を参照する課題・判断・実行はまだありません。";
+}
+function assumptionBack(p) {
+  return backText([
+    ...state.claims.filter((c) => c.assumptionIds.includes(p.id)).map((c) => `主張：${c.ref}：${(c.claim || "未記入").slice(0, 40)}`),
+    ...state.decisions.filter((d) => d.assumptionIds.includes(p.id)).map((d) => `判断：${d.ref}：${d.title || "未記入"} ／ ${d.status}`),
+  ]) || "未紐付け：主張の点検・判断で選択できます。";
+}
+function renderMetrics() {
+  const list = scoped("metrics");
+  $("metrics").innerHTML = list.length ? `<div class="table-scroll"><table><thead><tr>${[["指標", "What：評価対象"], ["現状値", "補助：量・状態"], ["目標値", "補助：How much"], ["単位", "補助：単位"], ["判定条件", "How：判定"], ["確認方法", "How：測定"], ["期限", "When：判定"], ["", ""]].map(([t, b]) => "<th>" + esc(t) + (b ? "<br>" + badge(b) : "") + "</th>").join("")}</tr></thead><tbody>${list.map((m) => `<tr><td><div class="field">${input("metrics", m, "name", "text", "例：自分の言葉で説明できる章数")}</div></td><td><div class="field">${input("metrics", m, "current")}</div></td><td><div class="field">${input("metrics", m, "target")}</div></td><td><div class="field">${input("metrics", m, "unit")}</div></td><td>${area("metrics", m, "criterion")}</td><td>${area("metrics", m, "method")}</td><td><div class="field">${input("metrics", m, "due", "date")}</div></td><td><button class="small danger" data-delete="metrics" data-id="${esc(m.id)}">削除</button></td></tr>`).join("")}</tbody></table></div>` : empty("必要に応じて、読んだ効果を確かめる指標を追加してください。");
+}
+function renderAssumptions() {
+  const list = scoped("assumptions");
+  $("assumptions").innerHTML = list.length ? `<div class="table-scroll"><table><thead><tr>${[["ID", ""], ["区分", "補助：誰の前提か"], ["前提条件", "前提：成立条件"], ["根拠・出典", "How：確認根拠"], ["確認状況", "補助：確認状態"], ["崩れた場合の影響", "補助：影響・見直し"], ["参照している主張・判断", "補助：自動参照"], ["", ""]].map(([t, b]) => "<th>" + esc(t) + (b ? "<br>" + badge(b) : "") + "</th>").join("")}</tr></thead><tbody>${list.map((p) => `<tr><td><span class="item-id">${esc(p.ref)}</span></td><td>${select("assumptions", p, "side", ["自分の前提", "著者の前提"])}</td><td>${area("assumptions", p, "statement", "成立するために置いている条件。")}</td><td>${area("assumptions", p, "evidence", "本文のページ・自分の実測・仕様書など。")}</td><td>${select("assumptions", p, "status", ["未確認", "確認中", "確認済", "不成立", "見直し必要"])}</td><td>${area("assumptions", p, "impact", "どの主張・判断に影響するか。")}</td><td><div class="read" data-assumption-back="${esc(p.id)}">${esc(assumptionBack(p))}</div></td><td><button class="small danger" data-delete="assumptions" data-id="${esc(p.id)}">削除</button></td></tr>`).join("")}</tbody></table></div>` : empty("前提を置いて進める場合に追加してください。");
+}
+const pageNum = (p) => { const m = String(p || "").match(/\d+/); return m ? parseInt(m[0], 10) : Infinity; };
+function visibleNotes() {
+  let list = scoped("notes").filter((n) => (!filters.kind || n.kind === filters.kind) && (!filters.origin || n.origin === filters.origin) && (!filters.ver || n.verification === filters.ver));
+  const q = filters.text.trim().toLowerCase();
+  if (q) list = list.filter((n) => [n.quote, n.paraphrase, n.implication, n.conditions, n.question, n.tags, n.page, n.chapter].join("\n").toLowerCase().includes(q));
+  if (filters.sort === "page") list = [...list].sort((a, b) => pageNum(a.page) - pageNum(b.page));
+  if (filters.sort === "imp") list = [...list].sort((a, b) => IMP.indexOf(a.importance) - IMP.indexOf(b.importance));
+  return list;
+}
+function noteCard(n) {
+  return `<article class="panel">${head("notes", n, esc(n.kind))}<div class="grid three">${f("種類", select("notes", n, "kind", KIND), ["What：内容"])}${f("区分", select("notes", n, "origin", ORIGIN), ["Who：誰の言葉か"])}${f("ページ・位置", input("notes", n, "page", "text", "例：p.42"), ["Where：出典"])}</div><div class="grid" style="margin-top:15px">${f("短い引用（原文のまま）", area("notes", n, "quote", "原文は短く。出典はページ欄に。"), ["What：引用", "Where：出典"])}${f("自分の言葉での言い換え・要約", area("notes", n, "paraphrase", "著者が言っていることを、自分の言葉で。"), ["What：著者の内容"])}${f("自分への示唆・学び", area("notes", n, "implication", "自分の解釈・活用方針。著者の主張と区別し、適用条件を明記。"), ["How：活用方針", "補助：So what"], true)}</div><details data-ui-key="note-detail"><summary>条件・疑問・関連・照合（任意）</summary><div class="grid">${f("章・節", input("notes", n, "chapter"), ["Where：位置"])}${f("タグ（カンマ区切り）", input("notes", n, "tags", "text", "例：潤滑, 疲労, 試験計画"), ["補助：分類"])}${f("条件・限界・適用範囲", area("notes", n, "conditions", "材料・荷重・温度・N数・対象読者・前提。著者が示した条件と自分の推測は区別。"), ["Where・When：適用", "補助：成立条件"])}${f("疑問・違和感・反論", area("notes", n, "question", "確認したいこと、反証の可能性。"), ["未確認：問い"])}${f("重要度", select("notes", n, "importance", IMP), ["判断：重要度"])}${f("原本との照合状況", select("notes", n, "verification", VERIF), ["補助：照合"])}${f("関連するメモ", multi("notes", n, "relatedNoteIds", "notes"), ["補助：知見の接続"], true)}${f("関係の種類", select("notes", n, "relationType", REL), ["How：関係"])}${f("関係メモ", area("notes", n, "relationMemo", "他メモ・他の本との一致／相違、残る問いだけ。"), ["補助：知見の接続"])}</div></details><details data-ui-key="note-back"><summary>このメモを参照している項目（自動参照）</summary><div class="read" data-note-back="${esc(n.id)}">${esc(noteBack(n))}</div></details></article>`;
+}
+function renderNotes() {
+  const all = scoped("notes"), list = visibleNotes();
+  $("note-count").textContent = `${list.length}件を表示（この範囲の全${all.length}件）。件数は理解度や網羅率を示すものではありません。`;
+  $("notes").innerHTML = list.length ? list.map(noteCard).join("") : empty(all.length ? "条件に合うメモがありません。" : "クイック追加またはカードの追加から、メモを書き留めてください。");
+}
+function renderClaims() {
+  const list = scoped("claims");
+  $("claims").innerHTML = list.length ? list.map((c) => `<div class="item">${head("claims", c, "主張の点検")}<div class="grid">${f("著者の主張", area("claims", c, "claim", "本が述べている主張（自分の解釈と区別）。"), ["What：主張"], true)}${f("根拠メモ（抜き書き）", multi("claims", c, "noteIds", "notes"), ["Where：出典"], true)}${f("著者が示す根拠・論拠", area("claims", c, "evidence", "データ・実験・事例・権威など。支持／反証の別、ページ。"), ["Why：根拠", "How：論証"])}${f("著者が置いている前提", multi("claims", c, "assumptionIds", "assumptions"), ["前提：成立条件"])}${f("反証・限界・例外", area("claims", c, "counter", "著者自身が認める限界、他資料との矛盾、自分の経験との不一致。"), ["補助：反証"])}${f("自分の文脈での成立条件", area("claims", c, "applicability", "自分の対象（材料・荷重・組織・規模など）で成り立つ条件と、成り立たない条件。"), ["Where・When：適用", "補助：成立条件"])}${f("検証状態", select("claims", c, "status", CLAIM_ST), ["補助：検証状態"])}${f("確度（主観）", select("claims", c, "confidence", ["未評価", "高", "中", "低"]), ["判断：確度"])}${f("状態の判断理由", area("claims", c, "reason"), ["Why：判断理由"], true)}</div><details><summary>なぜのつながり（回数固定なし） ${badge("Why：因果の探索")}</summary>${area("claims", c, "chain", "結論 ← 理由 ← 背後の理由。不明なところは不明と記入。")}</details><details data-ui-key="claim-back"><summary>この主張を参照する項目（自動参照）</summary><div class="read" data-claim-back="${esc(c.id)}">${esc(claimBack(c))}</div></details></div>`).join("") : empty("主張を点検する場合に追加してください。");
+}
+function renderComparisons() {
+  const list = scoped("comparisons");
+  $("comparisons").innerHTML = list.length ? `<div class="table-scroll"><table><thead><tr>${[["観点", "Where・When・What"], ["この本", "What：Is"], ["他の資料・自分の経験", "What：比較対象"], ["出典・記録", "Where：出典"], ["違い・確認したいこと", "補助：比較判断"], ["", ""]].map(([t, b]) => "<th>" + esc(t) + (b ? "<br>" + badge(b) : "") + "</th>").join("")}</tr></thead><tbody>${list.map((c) => `<tr><td>${select("comparisons", c, "dimension", ["主張", "用語・定義", "前提", "手法", "結論", "経験・実務", "その他"])}</td>${["thisBook", "other", "otherRef", "difference"].map((k) => "<td>" + area("comparisons", c, k) + "</td>").join("")}<td><button class="small danger" data-delete="comparisons" data-id="${esc(c.id)}">削除</button></td></tr>`).join("")}</tbody></table></div>` : empty("他の本・論文・経験との一致／相違を整理する場合に追加してください。");
+}
+function renderChallenges() {
+  const list = scoped("challenges");
+  $("challenges").innerHTML = list.length ? list.map((c) => `<div class="item">${head("challenges", c, "課題")}<div class="grid">${f("この本を踏まえて乗り越えるべきテーマ", area("challenges", c, "title"), ["What：解決課題"], true)}${f("関連する主張（任意）", multi("challenges", c, "claimIds", "claims"), ["Why：関連する根拠"], true)}</div></div>`).join("") : empty("読んで見えた課題がある場合に追加してください。");
+}
+function assumptionRead(d) {
+  return d.assumptionIds.map((id) => { const p = find("assumptions", id); return p ? `${p.ref} ／ ${p.side} ／ ${p.status}：${p.statement || "未記入"}\n崩れた場合：${p.impact || "未記入"}` : "参照先なし：" + id; }).join("\n\n");
+}
+function claimRead(d) {
+  return d.claimIds.map((id) => { const c = find("claims", id); return c ? `${c.ref} ／ ${c.status}：${c.claim || "未記入"}` : "参照先なし：" + id; }).join("\n");
+}
+function renderDecisions() {
+  const list = scoped("decisions");
+  $("decisions").innerHTML = list.length ? list.map((d) => `<div class="item">${head("decisions", d, "判断記録")}<div class="grid">${f("判断する内容", input("decisions", d, "title", "text", "例：潤滑条件の設定に、この本の手法を取り入れるか"), ["What：判断対象"])}${f("状態", select("decisions", d, "status", ["検討中", "決定", "一部採用", "保留", "不採用", "見直し中", "撤回"]), ["補助：判断状態"])}${f("判断日", input("decisions", d, "date", "date"), ["When：判断日"])}${f("判断基準", area("decisions", d, "criteria", "重視する評価軸、必須条件、合否基準（指標表への参照可）。"), ["How：判断基準"])}${f("候補・代替案", area("decisions", d, "options", "取り入れる／一部だけ／取り入れない、他の本の手法など。"), ["What：候補"])}${f("採用案・選択方針", area("decisions", d, "chosen"), ["What：採用案"])}${f("選定・却下理由／トレードオフ", area("decisions", d, "rationale"), ["Why：取り入れる理由"])}${f("リスク・対策", area("decisions", d, "risks", "成立前提は下で選択。前提の本文は再入力不要。"), ["補助：リスク管理"])}${f("根拠にする主張", multi("decisions", d, "claimIds", "claims"), ["Why：根拠"], true)}<div class="full read" data-claim-read="${esc(d.id)}">${esc(claimRead(d) || "根拠にする主張は未選択です。")}</div>${f("依存する前提条件", multi("decisions", d, "assumptionIds", "assumptions"), ["前提：判断の成立条件"], true)}<div class="full read" data-assumption-read="${esc(d.id)}">${esc(assumptionRead(d) || "前提条件は未選択です。")}</div>${f("見直し・中止・方向転換の条件", area("decisions", d, "trigger", "例：P2が不成立になった場合／試行で指標を満たさない場合に再検討。"), ["When：再検討の契機", "How：切替条件"], true)}${f("関連する課題", multi("decisions", d, "challengeIds", "challenges"), ["What：関連課題"], true)}</div></div>`).join("") : empty("取り入れる／取り入れないの判断、理由、見直し条件を記録してください。");
+}
+function renderActions() {
+  const list = scoped("actions");
+  $("actions").innerHTML = list.length ? list.map((a) => `<div class="item">${head("actions", a, "実行項目")}<div class="grid">${f("施策・試行・確認内容", area("actions", a, "task"), ["What：作業", "How：具体策"])}${f("完了の判定条件", area("actions", a, "check", "何をもって実施完了とするか。"), ["How：完了の確認"])}${f("区分", select("actions", a, "kind", ["実践・試行", "再読・原本確認", "追加調査", "共有・発表", "メモ整理", "その他"]), ["What：区分"])}${f("作業状態", select("actions", a, "status", ["未着手", "実施中", "完了", "保留", "中止"]), ["補助：作業状態"])}${f("関連課題", linked("actions", a, "challengeId", "challenges"), ["What：対応課題"])}${f("関連する主張", linked("actions", a, "claimId", "claims"), ["Why：検証対象"])}${f("関連する判断", linked("actions", a, "decisionId", "decisions"), ["Why：根拠"])}${f("元になったメモ", linked("actions", a, "noteId", "notes"), ["Where：出典"])}${f("開始日", input("actions", a, "start", "date"), ["When：開始"])}${f("予定日", input("actions", a, "due", "date"), ["When：期限"])}${f("完了日", input("actions", a, "completed", "date"), ["When：完了"])}${f("重要度", select("actions", a, "importance", ["高", "中", "低"]), ["判断：重要度"])}${f("緊急度", select("actions", a, "urgency", ["高", "中", "低"]), ["判断：緊急度"])}${f("結果・学び", area("actions", a, "result", "実施した内容と観測した結果。"), ["What：結果"], true)}</div><details><summary>効果確認（作業完了とは別） ${badge("補助：効果")}</summary><div class="grid" style="margin-top:12px">${f("確認する成果指標", linked("actions", a, "metricId", "metrics"), ["How：測定"])}${f("効果確認の状態", select("actions", a, "effectStatus", EFFECT), ["補助：効果確認"])}${f("効果確認の根拠・測定結果", area("actions", a, "effectNote", "実施しただけで効果ありと扱わない。何を測って何が変わったか。"), ["How：根拠"], true)}</div></details></div>`).join("") : empty("読んだ内容を試す・確かめる行動がある場合に追加してください。");
+  renderMatrix();
+}
+function renderMatrix() {
+  const open = scoped("actions").filter((a) => !["完了", "中止"].includes(a.status));
+  const q = (imp, urg, t) => `<div class="quadrant"><h3>${t}</h3>${open.filter((a) => (a.importance === "高") === imp && (a.urgency === "高") === urg).map((a) => `<div>${esc(a.ref + "：" + (a.task || "未記入").slice(0, 40))}</div>`).join("") || '<div class="hint">なし</div>'}</div>`;
+  $("matrix").innerHTML = q(true, true, "重要・緊急：すぐ着手") + q(true, false, "重要・緊急でない：計画") + q(false, true, "重要でない・緊急：手早く／委任") + q(false, false, "重要でない・緊急でない：見直し");
+}
+
+/* ---------- UI状態の保持（元ツール踏襲） ---------- */
+function rememberUI(root) {
+  const scan = () => {
+    const result = new Map();
+    [root, ...root.querySelectorAll("details,textarea,.table-scroll,input,select,button")].forEach((el) => {
+      let key = null;
+      const card = el.closest(".item,article,tr"), cardId = card?.querySelector("[data-delete]")?.dataset.id || "container";
+      if (el === root) key = "root";
+      else if (el.dataset.id) key = [el.tagName, el.dataset.group || el.dataset.delete || "", el.dataset.id, el.dataset.key || "", el.hasAttribute("data-multi") ? el.value : ""].join(":");
+      else if (el.id) key = "id:" + el.id;
+      else if (el.tagName === "DETAILS") key = "details:" + cardId + ":" + (el.dataset.uiKey || el.querySelector(":scope > summary")?.textContent.trim());
+      else if (el.classList.contains("table-scroll")) key = "scroll:" + cardId;
+      else if (el.dataset.add) key = "add:" + el.dataset.add;
+      if (key) result.set(key, el);
+    });
+    return result;
+  };
+  const before = scan(), saved = new Map(); let focused = null, selection = null;
+  before.forEach((el, key) => {
+    saved.set(key, { open: el.tagName === "DETAILS" ? el.open : undefined, height: el.style.height, width: el.style.width, top: el.scrollTop, left: el.scrollLeft });
+    if (el === document.activeElement) { focused = key; if (el.tagName === "TEXTAREA" || el.type === "text") selection = [el.selectionStart, el.selectionEnd]; }
+  });
+  const x = window.scrollX, y = window.scrollY;
+  return () => {
+    const after = scan();
+    after.forEach((el, key) => { const v = saved.get(key); if (!v) return; if (v.open !== undefined) el.open = v.open; el.style.height = v.height; el.style.width = v.width; el.scrollTop = v.top; el.scrollLeft = v.left; });
+    const active = after.get(focused);
+    if (active) { active.focus({ preventScroll: true }); if (selection && typeof active.setSelectionRange === "function") try { active.setSelectionRange(...selection); } catch {} }
+    window.scrollTo(x, y);
+  };
+}
+const preserveRender = (id, fn) => { const root = $(id), restore = rememberUI(root); fn(); restore(); };
+const renderers = {
+  metrics: () => preserveRender("metrics", renderMetrics), assumptions: () => preserveRender("assumptions", renderAssumptions),
+  notes: () => preserveRender("notes", renderNotes), claims: () => preserveRender("claims", renderClaims),
+  comparisons: () => preserveRender("comparisons", renderComparisons), challenges: () => preserveRender("challenges", renderChallenges),
+  decisions: () => preserveRender("decisions", renderDecisions), actions: () => preserveRender("actions", renderActions),
+};
+function renderLists() { groups.forEach((g) => renderers[g]()); }
+function renderAll() {
+  buildStatic(); renderBookSelect(); renderDefine(); renderOverview(); renderLists(); renderContext(); headline();
+  $("save-enabled").checked = state.settings.saveEnabled;
+  if (view === "output") renderOutput();
+}
+function setView(v) {
+  view = v;
+  document.querySelectorAll(".view").forEach((e) => (e.hidden = e.id !== "view-" + v));
+  document.querySelectorAll("[data-view]").forEach((e) => { e.classList.toggle("active", e.dataset.view === v); e.setAttribute("aria-current", e.dataset.view === v ? "page" : "false"); });
+  if (v === "define") { renderDefine(); renderers.metrics(); renderers.assumptions(); }
+  if (v === "input") renderers.notes();
+  if (v === "analyze") { renderContext(); renderOverview(); ["claims", "comparisons", "challenges", "decisions", "actions"].forEach((g) => renderers[g]()); }
+  if (v === "output") renderOutput();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+/* ---------- 紐付け・自動参照の同期 ---------- */
+function refreshLinkLists() {
+  document.querySelectorAll("[data-link-target]").forEach((el) => {
+    const tmp = document.createElement("div");
+    if (el.tagName === "SELECT") { const o = find(el.dataset.group, el.dataset.id); if (!o) return; tmp.innerHTML = linked(el.dataset.group, o, el.dataset.key, el.dataset.linkTarget); }
+    else { const o = find(el.dataset.ownerGroup, el.dataset.ownerId); if (!o) return; tmp.innerHTML = multi(el.dataset.ownerGroup, o, el.dataset.ownerKey, el.dataset.linkTarget); }
+    el.replaceChildren(...tmp.firstElementChild.childNodes);
+  });
+}
+function syncCaptions() {
+  document.querySelectorAll("select[data-link-target]").forEach((el) => {
+    const owner = find(el.dataset.group, el.dataset.id);
+    [...el.options].forEach((op) => { const o = find(el.dataset.linkTarget, op.value); if (o) op.textContent = optText(o, owner); });
+  });
+  document.querySelectorAll(".multi[data-link-target] label").forEach((lb) => {
+    const box = lb.querySelector("input"), o = box && find(lb.parentElement.dataset.linkTarget, box.value);
+    if (o) { const t = [...lb.childNodes].find((n) => n.nodeType === Node.TEXT_NODE); if (t) t.textContent = o.ref + " " + caption(o).slice(0, 28); }
+  });
+}
+function syncBacklinks() {
+  syncCaptions();
+  const setAll = (sel, attr, g, fn) => document.querySelectorAll(sel).forEach((el) => { const o = find(g, el.dataset[attr]); if (o) el.textContent = fn(o); });
+  setAll("[data-note-back]", "noteBack", "notes", noteBack);
+  setAll("[data-claim-back]", "claimBack", "claims", claimBack);
+  setAll("[data-assumption-back]", "assumptionBack", "assumptions", assumptionBack);
+  setAll("[data-assumption-read]", "assumptionRead", "decisions", (d) => assumptionRead(d) || "前提条件は未選択です。");
+  setAll("[data-claim-read]", "claimRead", "decisions", (d) => claimRead(d) || "根拠にする主張は未選択です。");
+  renderMatrix(); renderContext();
+}
+
+/* ---------- 追加・削除 ---------- */
+function addItem(g, init = {}) {
+  if (!state.books.length) { state.books.push(newItemIn(state, "books")); }
+  const o = newItemIn(state, g);
+  o.bookId = state.currentBookId || state.books[0].id;
+  Object.assign(o, init);
+  state[g].push(o);
+  if (!state.currentBookId) toast("「すべての本」表示中のため、最初の本に追加しました。所属する本はカード右上で変更できます。");
+  return o;
+}
+function addBook() {
+  const b = newItemIn(state, "books"); state.books.push(b); state.currentBookId = b.id;
+  renderAll(); setView("define"); touch();
+}
+async function deleteBook(id) {
+  const b = state.books.find((x) => x.id === id); if (!b) return;
+  const n = groups.reduce((s, g) => s + state[g].filter((x) => x.bookId === id).length, 0);
+  if (!(await askConfirm(`「${b.title || "無題"}」と、紐づくメモ・主張・判断・実行など${n}件を削除しますか？\n削除前にJSON保存で書き出すことを推奨します。`, "削除する"))) return;
+  groups.forEach((g) => (state[g] = state[g].filter((x) => x.bookId !== id)));
+  state.books = state.books.filter((x) => x.id !== id);
+  if (!state.books.length) state.books.push(newItemIn(state, "books"));
+  if (state.currentBookId === id) state.currentBookId = state.books[0].id;
+  renderAll(); touch();
+}
+async function deleteItem(g, id) {
+  const warn = g === "assumptions" && state.decisions.some((d) => d.assumptionIds.includes(id)) ? "依存する判断があります。削除すると紐付けを解除します。判断の妥当性・見直し条件を再確認してください。" : "関連する選択式の参照も解除します。";
+  if (!(await askConfirm("この項目を削除しますか？\n" + warn, "削除する"))) return;
+  state[g] = state[g].filter((x) => x.id !== id);
+  const strip = (arr, key) => state[arr].forEach((o) => (o[key] = o[key].filter((x) => x !== id)));
+  const clear = (arr, key) => state[arr].forEach((o) => { if (o[key] === id) o[key] = ""; });
+  if (g === "notes") { strip("claims", "noteIds"); strip("notes", "relatedNoteIds"); clear("actions", "noteId"); }
+  if (g === "assumptions") { strip("claims", "assumptionIds"); strip("decisions", "assumptionIds"); }
+  if (g === "claims") { strip("challenges", "claimIds"); strip("decisions", "claimIds"); clear("actions", "claimId"); }
+  if (g === "challenges") { strip("decisions", "challengeIds"); clear("actions", "challengeId"); }
+  if (g === "decisions") clear("actions", "decisionId");
+  if (g === "metrics") clear("actions", "metricId");
+  renderLists(); syncBacklinks(); touch();
+}
+
+/* ---------- 確認ダイアログ ---------- */
+function askConfirm(message, okLabel) {
+  return new Promise((resolve) => {
+    const dlg = $("confirm-dialog");
+    $("confirm-message").textContent = message; $("confirm-ok").textContent = okLabel || "実行する";
+    const done = (v) => { $("confirm-ok").onclick = $("confirm-cancel").onclick = null; dlg.onclose = null; if (dlg.open) dlg.close(); resolve(v); };
+    $("confirm-ok").onclick = () => done(true); $("confirm-cancel").onclick = () => done(false); dlg.onclose = () => done(false);
+    dlg.showModal(); $("confirm-cancel").focus();
+  });
+}
+
+/* ---------- 入力イベント ---------- */
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  if (t.dataset.bookkey) { const b = curBook(); if (b) { b[t.dataset.bookkey] = t.value; touch(); } return; }
+  if (t.dataset.group && !t.hasAttribute("data-multi")) {
+    const o = find(t.dataset.group, t.dataset.id);
+    if (o) { o[t.dataset.key] = t.value; touch(); }
+  }
+  if (t.id === "f-text") { filters.text = t.value; renderers.notes(); }
+});
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (t.id === "book-select") { state.currentBookId = t.value; renderAll(); touch(); return; }
+  if (["f-kind", "f-origin", "f-ver", "f-sort"].includes(t.id)) { filters[{ "f-kind": "kind", "f-origin": "origin", "f-ver": "ver", "f-sort": "sort" }[t.id]] = t.value; renderers.notes(); return; }
+  if (t.hasAttribute("data-multi")) {
+    const o = find(t.dataset.group, t.dataset.id);
+    if (o) { const set = new Set(o[t.dataset.key]); t.checked ? set.add(t.value) : set.delete(t.value); o[t.dataset.key] = [...set]; touch(); syncBacklinks(); }
+    return;
+  }
+  if (t.dataset.group === "notes" && ["kind"].includes(t.dataset.key)) { const el = t.closest("article")?.querySelector(".item-id"); const o = find("notes", t.dataset.id); if (el && o) el.textContent = o.ref + " ／ " + o.kind + (state.currentBookId ? "" : " ／ " + bookShort(o.bookId)); }
+  if (t.dataset.group && t.dataset.key === "bookId") { renderLists(); renderDefine(); syncBacklinks(); touch(); return; }
+  if (t.dataset.group || t.dataset.bookkey) { if (t.dataset.bookkey === "title") renderBookSelect(); syncBacklinks(); }
+});
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.view) setView(t.dataset.view);
+  if (t.dataset.jump) setView(t.dataset.jump);
+  if (t.dataset.jumpAll) { state.currentBookId = ""; renderAll(); setView("define"); }
+  if (t.dataset.close) $(t.dataset.close).close();
+  if (t.dataset.openBook) { state.currentBookId = t.dataset.openBook; renderAll(); setView("define"); touch(); }
+  if (t.dataset.deleteBook) deleteBook(t.dataset.deleteBook);
+  if (t.dataset.addBook) addBook();
+  if (t.dataset.add) { addItem(t.dataset.add); renderLists(); syncBacklinks(); touch(); }
+  if (t.dataset.delete) deleteItem(t.dataset.delete, t.dataset.id);
+});
+$("add-book").onclick = addBook;
+function quickAdd() {
+  const text = $("qa-text").value.trim(); if (!text) { toast("引用またはメモを入力してください。"); return; }
+  const origin = $("qa-origin").value, isQuote = origin === "著者の記述（引用）";
+  addItem("notes", { page: $("qa-page").value.trim(), kind: $("qa-kind").value, origin, quote: isQuote ? text : "", paraphrase: isQuote ? "" : text });
+  $("qa-text").value = "";
+  renderers.notes(); syncBacklinks(); touch(); $("qa-text").focus();
+}
+$("qa-add").onclick = quickAdd;
+$("qa-text").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); quickAdd(); } });
+
+/* ---------- 端末内保存（IndexedDB・単一ライブラリ） ---------- */
+const DBNAME = "reading-framework-v1", STORE = "workspace", KEY = "library";
+let dbPromise;
+function dbOpen() {
+  if (!dbPromise) dbPromise = new Promise((resolve, reject) => {
+    if (typeof indexedDB === "undefined") { reject(Error("IndexedDB unavailable")); return; }
+    const r = indexedDB.open(DBNAME, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(STORE);
+    r.onsuccess = () => { r.result.onversionchange = () => { r.result.close(); dbPromise = null; }; resolve(r.result); };
+    r.onerror = () => { dbPromise = null; reject(r.error); };
+    r.onblocked = () => { dbPromise = null; reject(Error("blocked")); };
+  });
+  return dbPromise;
+}
+async function dbGet() {
+  const db = await dbOpen();
+  return new Promise((resolve, reject) => { const tx = db.transaction(STORE), r = tx.objectStore(STORE).get(KEY); r.onsuccess = () => resolve(r.result || null); r.onerror = () => reject(r.error); });
+}
+async function dbCommit(data, expected, deleting = false) {
+  const db = await dbOpen();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, "readwrite"), s = tx.objectStore(STORE);
+    let conflict = false, result;
+    const r = s.get(KEY);
+    r.onsuccess = () => {
+      const cur = r.result;
+      if ((cur?.version || 0) !== expected) { conflict = true; tx.abort(); return; }
+      if (deleting) s.delete(KEY);
+      else { result = { data, version: expected + 1, savedAt: new Date().toISOString(), writer: writerId }; s.put(result, KEY); }
+    };
+    tx.oncomplete = () => resolve(result);
+    tx.onabort = tx.onerror = () => reject(Error(conflict ? "CONFLICT" : tx.error?.message || "保存失敗"));
+  });
+}
+function saveLocal() {
+  if (!state.settings.saveEnabled || storageConflict || idbUnavailable) return Promise.resolve();
+  const snap = clone(state), r = revision, e = epoch;
+  queue = queue.catch(() => {}).then(async () => {
+    if (e !== epoch || storageConflict) return;
+    localPhase = "saving"; updateSaveStatus();
+    try {
+      const rec = await dbCommit(snap, baseVersion); baseVersion = rec.version;
+      if (e === epoch) { localSavedAt = rec.savedAt; if (r === revision) { dirty = false; localPhase = "saved"; } else localPhase = "pending"; updateSaveStatus(); }
+    } catch (err) {
+      if (e !== epoch) return;
+      if (err.message === "CONFLICT") { storageConflict = true; localPhase = "conflict"; clearTimeout(saveTimer); updateSaveStatus(); }
+      else { localPhase = "error"; updateSaveStatus(); toast("端末内保存に失敗しました。JSONを書き出してください。"); }
+    }
+  });
+  return queue;
+}
+async function stopSaving() { clearTimeout(saveTimer); epoch++; await queue.catch(() => {}); }
+
+/* ---------- 検証・復元 ---------- */
+function validDate(x) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(x)) return false;
+  const [y, m, d] = x.split("-").map(Number); if (y < 1 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+  const t = new Date(0); t.setUTCFullYear(y, m - 1, d); t.setUTCHours(0, 0, 0, 0);
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
+}
+function validate(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data) || data.app !== "reading-framework" || data.schemaVersion !== 1) throw Error("対応する形式（Reading Framework・schemaVersion: 1）のJSONバックアップを選択してください。");
+  const n = { app: "reading-framework", schemaVersion: 1, libraryId: "", settings: { saveEnabled: true }, counters: {}, currentBookId: "" };
+  for (const g of allGroups) {
+    if (!Array.isArray(data[g]) || data[g].length > 5000) throw Error(g + " の形式・件数が不正です。");
+    const ids = new Set(), refs = new Set();
+    n[g] = data[g].map((x, i) => {
+      if (!x || typeof x !== "object") throw Error("項目の形式が不正です。");
+      const o = { id: "", ref: "", ...templates[g]() };
+      for (const k of Object.keys(o)) {
+        if (Array.isArray(o[k])) o[k] = Array.isArray(x[k]) ? [...new Set(x[k].filter((v) => typeof v === "string"))] : [];
+        else o[k] = str(x[k]) || o[k];
+      }
+      if (!/^[A-Za-z0-9_-]{1,128}$/.test(o.id) || ids.has(o.id)) throw Error("IDが不正または重複しています。");
+      ids.add(o.id);
+      if (!new RegExp("^" + prefix[g] + "[1-9][0-9]*$").test(o.ref) || refs.has(o.ref)) { let k = i + 1; while (refs.has(prefix[g] + k)) k++; o.ref = prefix[g] + k; }
+      refs.add(o.ref); return o;
+    });
+    n.counters[g] = Math.max(Number.isInteger(data.counters?.[g]) ? data.counters[g] : 0, 0, ...n[g].map((x) => parseInt(x.ref.slice(1), 10) || 0));
+  }
+  if (!n.books.length) n.books.push(newItemIn(n, "books"));
+  const bookIds = new Set(n.books.map((b) => b.id));
+  groups.forEach((g) => n[g].forEach((o) => { if (!bookIds.has(o.bookId)) o.bookId = n.books[0].id; }));
+  n.currentBookId = bookIds.has(data.currentBookId) ? data.currentBookId : data.currentBookId === "" ? "" : n.books[0].id;
+  n.libraryId = typeof data.libraryId === "string" && /^[A-Za-z0-9_-]{1,128}$/.test(data.libraryId) ? data.libraryId : uid();
+  n.settings = { saveEnabled: data.settings?.saveEnabled !== false };
+  const dates = [...n.books.flatMap((b) => [b.startDate, b.endDate]), ...n.metrics.map((m) => m.due), ...n.decisions.map((d) => d.date), ...n.actions.flatMap((a) => [a.start, a.due, a.completed])];
+  if (dates.some((x) => filled(x) && !validDate(x))) throw Error("実在しない日付が含まれています（YYYY-MM-DD）。現在の入力は変更しません。");
+  return n;
+}
+function checkLinks() {
+  const w = [];
+  const missing = (o, k, target) => { const ids = Array.isArray(o[k]) ? o[k] : o[k] ? [o[k]] : []; if (ids.some((id) => !find(target, id))) w.push(`${o.ref}：参照先が見つからない紐付けがあります。`); };
+  state.notes.forEach((n) => { missing(n, "relatedNoteIds", "notes"); if (n.quote.length > 400) w.push(`${n.ref}：引用が長くなっています。短い引用と自分の言葉での要約に分けることを推奨します。`); });
+  state.claims.forEach((c) => { missing(c, "noteIds", "notes"); missing(c, "assumptionIds", "assumptions"); });
+  state.challenges.forEach((c) => missing(c, "claimIds", "claims"));
+  state.decisions.forEach((d) => {
+    missing(d, "claimIds", "claims"); missing(d, "challengeIds", "challenges"); missing(d, "assumptionIds", "assumptions");
+    const active = ["決定", "一部採用", "見直し中"].includes(d.status);
+    const badP = d.assumptionIds.map((id) => find("assumptions", id)).filter((p) => p && ["不成立", "見直し必要"].includes(p.status));
+    if (active && badP.length) w.push(`${d.ref}：${badP.map((p) => p.ref + "（" + p.status + "）").join("、")}に依存しています。判断を見直してください。`);
+    const badC = d.claimIds.map((id) => find("claims", id)).filter((c) => c && ["疑問あり", "反証あり"].includes(c.status));
+    if (active && badC.length) w.push(`${d.ref}：${badC.map((c) => c.ref + "（" + c.status + "）").join("、")}を根拠にしています。判断の根拠を見直してください。`);
+  });
+  state.actions.forEach((a) => {
+    ["challengeId:challenges", "claimId:claims", "decisionId:decisions", "noteId:notes", "metricId:metrics"].forEach((p) => { const [k, g] = p.split(":"); missing(a, k, g); });
+    if (validDate(a.start) && validDate(a.due) && a.start > a.due) w.push(`${a.ref}：予定日が開始日より前です。`);
+    if (validDate(a.start) && validDate(a.completed) && a.start > a.completed) w.push(`${a.ref}：完了日が開始日より前です。`);
+    if (a.status !== "完了" && ["効果あり", "効果限定的", "効果なし"].includes(a.effectStatus)) w.push(`${a.ref}：作業状態が「${a.status}」のまま効果確認が「${a.effectStatus}」です。状態を確認してください。`);
+  });
+  state.books.forEach((b) => { if (validDate(b.startDate) && validDate(b.endDate) && b.startDate > b.endDate) w.push(`${b.ref}：読了日が読み始めより前です。`); });
+  return [...new Set(w)];
+}
+
+/* ---------- 出力 ---------- */
+const refs = (g, ids) => ids.map((id) => refOf(g, id)).join("、");
+const contentKeys = {
+  metrics: ["name", "current", "target", "criterion", "method"], assumptions: ["statement", "evidence", "impact"], notes: ["quote", "paraphrase", "implication", "conditions", "question"],
+  claims: ["claim", "evidence", "counter", "applicability", "reason"], comparisons: ["thisBook", "other", "difference"], challenges: ["title"],
+  decisions: ["title", "criteria", "options", "chosen", "rationale", "risks", "trigger"], actions: ["task", "check", "result", "effectNote"],
+};
+const hasContent = (g, o) => contentKeys[g].some((k) => filled(o[k]));
+const rowsFor = (g, bid) => state[g].filter((o) => o.bookId === bid && (mode === "full" && includeEmpty ? true : hasContent(g, o)));
+function blocks() {
+  const b = [], multiBook = scopeMode === "all" || !curBook();
+  const list = multiBook ? state.books : [curBook()];
+  const L = (n) => "h" + (n + (multiBook ? 1 : 0));
+  const sec = (t) => b.push({ kind: L(2), title: "", text: t, tags: [], sec: true });
+  const add = (kind, title, text, tags = []) => { if (filled(text)) b.push({ kind, title, text, tags }); };
+  const line = (title, text, tags = []) => add("field", title, str(text), tags);
+  add("h1", "", multiBook ? `読書ノート（${list.length}冊）` : list[0].title || "読書ノート");
+  add("note", "", new Date().toLocaleDateString("ja-JP") + " ／ " + (mode === "full" ? "詳細版" : "要点版") + " ／ 入力内容の整形（著者の記述・自分の解釈・判断は区別して表示）");
+  for (const bk of list) {
+    if (multiBook) b.push({ kind: "h2", title: "", text: `${bk.ref}：${bk.title || "無題"}`, tags: [], sec: true });
+    sec("書誌・読書の状態");
+    line("書誌", [bk.author, bk.publisher, bk.year, bk.isbn].filter(filled).join(" ／ "), ["Who・Where・When：書誌"]);
+    line("ジャンル・形態・状態", [bk.genre, bk.format, bk.status].filter(filled).join(" ／ "), ["補助：状態"]);
+    line("読書期間", [bk.startDate ? "開始 " + bk.startDate : "", bk.endDate ? "読了 " + bk.endDate : ""].filter(filled).join(" ／ "), ["When：読書期間"]);
+    sec("問い・目的");
+    for (const [k, t, tags] of [["purpose", "背景・読む目的", ["Why：読む目的"]], ["question", "この本で解きたい問い", ["What：中心の問い"]], ["prior", "読む前の理解・仮説", ["What：現状認識"]], ["unknowns", "不明点・確認したいこと", ["未確認：問い"]], ["target", "読み終えた時の目指す状態", ["What：To-Be"]]]) line(t, bk[k], tags);
+    for (const [k, t, tags] of [["scope", "読む範囲", ["Where：範囲"]], ["constraints", "制約条件", ["制約：守るべき制限"]], ["context", "関係する案件・人・資料", ["Who・Where：関係先"]]]) line(t, bk[k], tags);
+    if (rowsFor("metrics", bk.id).length) {
+      sec("成果指標");
+      for (const m of rowsFor("metrics", bk.id)) {
+        add(L(3), "", `${m.ref}：${m.name || "未記入"}`, ["What：評価対象"]);
+        line("現状 → 目標", [filled(m.current) ? "現状 " + m.current : "", filled(m.target) ? "目標 " + m.target : "", m.unit].filter(filled).join(" ／ "), ["補助：How much・基準"]);
+        line("判定条件", m.criterion, ["How：判定"]); line("確認方法", m.method, ["How：測定"]); line("期限", m.due, ["When：判定"]);
+      }
+    }
+    if (rowsFor("assumptions", bk.id).length) {
+      sec("前提条件");
+      for (const p of rowsFor("assumptions", bk.id)) {
+        add(L(3), "", `${p.ref}：${p.statement || "未記入"}（${p.side}）`, ["補助：前提"]);
+        line("確認状況", p.status, ["補助：確認状態"]); line("根拠・出典", p.evidence, ["How：確認根拠"]); line("崩れた場合の影響", p.impact, ["補助：影響・見直し"]);
+        line("参照している主張・判断", backText([...state.claims.filter((c) => c.assumptionIds.includes(p.id)).map((c) => c.ref), ...state.decisions.filter((d) => d.assumptionIds.includes(p.id)).map((d) => d.ref)]).replace(/\n/g, "、"), ["補助：判断への参照"]);
+      }
+    }
+    if ([bk.authorQuestion, bk.authorClaim, bk.structure, bk.summary, bk.change, bk.valueReason].some(filled) || bk.value !== "未評価") {
+      sec("本の全体像・読後の変化");
+      line("著者の核心の問い", bk.authorQuestion, ["What：問い"]); line("著者の主張・結論", bk.authorClaim, ["What：結論"]);
+      line("要約（自分の言葉）", bk.summary, ["What：全体像"]); line("読む前→後で変わった理解", bk.change, ["What・When：変化"]);
+      if (mode === "full") { line("章立て・論の流れ", bk.structure, ["How：構造"]); line("暗黙の思い込み（疑う対象）", bk.blind, ["補助：メンタルモデル"]); }
+      line("活用価値", [bk.value !== "未評価" ? bk.value : "", bk.valueReason].filter(filled).join("\n"), ["判断：活用可否"]);
+    }
+    if (rowsFor("claims", bk.id).length) {
+      sec("著者の主張の点検");
+      for (const c of rowsFor("claims", bk.id)) {
+        add(L(3), "", `${c.ref}：${c.claim || "未記入"}`, ["What：主張"]);
+        line("検証状態", [c.status, c.confidence !== "未評価" ? "確度：" + c.confidence : ""].filter(filled).join(" ／ "), ["補助：検証状況"]);
+        line("著者が示す根拠", [c.evidence, c.noteIds.length ? "根拠メモ：" + refs("notes", c.noteIds) : ""].filter(filled).join("\n"), ["Why：根拠", "Where：出典"]);
+        line("反証・限界・例外", c.counter, ["補助：反証"]); line("自分の文脈での成立条件", c.applicability, ["Where・When：適用"]);
+        line("状態の判断理由", c.reason, ["Why：判断理由"]);
+        if (mode === "full") { if (c.assumptionIds.length) line("著者が置いている前提", refs("assumptions", c.assumptionIds), ["前提：成立条件"]); line("なぜのつながり", c.chain, ["Why：因果の探索"]); }
+      }
+    }
+    const notes = rowsFor("notes", bk.id).filter((n) => mode === "full" || n.importance === "高" || filled(n.implication));
+    if (notes.length) {
+      sec(mode === "full" ? "抜き書き・メモ" : "重要メモ（重要度「高」または示唆あり）");
+      const sorted = [...notes].sort((x, y) => pageNum(x.page) - pageNum(y.page));
+      for (const n of sorted) {
+        add(L(3), "", `${n.ref}：${[n.page, n.chapter].filter(filled).join(" ")} ${n.kind}（${n.origin}）`.replace(/：\s+/, "："), ["What：内容", "Where：出典"]);
+        line("引用（原文）", n.quote, ["What：引用"]); line("自分の言葉での要約", n.paraphrase, ["What：著者の内容"]);
+        line("自分への示唆・学び", n.implication, ["How：活用方針"]);
+        if (mode === "full" || n.importance === "高") { line("条件・限界・適用範囲", n.conditions, ["補助：成立条件"]); line("疑問・違和感・反論", n.question, ["未確認：問い"]); }
+        if (mode === "full") {
+          line("タグ", n.tags, ["補助：分類"]);
+          line("関連メモ", [n.relatedNoteIds.length ? `${n.relationType}：${refs("notes", n.relatedNoteIds)}` : "", n.relationMemo].filter(filled).join("\n"), ["補助：知見の接続"]);
+          line("確認・重要度", [n.verification !== "未照合" ? n.verification : "", n.importance !== "中" ? "重要度" + n.importance : ""].filter(filled).join(" ／ "));
+        }
+      }
+    }
+    if (mode === "full" && rowsFor("comparisons", bk.id).length) {
+      sec("他の資料・経験との比較");
+      for (const c of rowsFor("comparisons", bk.id)) {
+        add(L(3), "", `${c.ref}：${c.dimension}`); line("この本", c.thisBook, ["What：この本"]); line("他の資料・経験", c.other, ["What：比較対象"]);
+        line("出典", c.otherRef, ["Where：出典"]); line("違い・確認点", c.difference, ["補助：比較判断"]);
+      }
+    }
+    if (rowsFor("challenges", bk.id).length) {
+      sec("課題");
+      for (const c of rowsFor("challenges", bk.id)) { add(L(3), "", `${c.ref}：${c.title || "未記入"}`, ["What：解決課題"]); if (c.claimIds.length) line("関連する主張", refs("claims", c.claimIds), ["Why：根拠"]); }
+    }
+    if (rowsFor("decisions", bk.id).length) {
+      sec("取り入れる判断・トレードオフ");
+      for (const d of rowsFor("decisions", bk.id)) {
+        add(L(3), "", `${d.ref}：${d.title || "未記入"} ／ ${d.status}`);
+        line("判断日", d.date, ["When：判断日"]); line("判断基準", d.criteria, ["How：基準"]); line("採用案", d.chosen, ["What：採用案"]); line("理由", d.rationale, ["Why：取り入れる理由"]);
+        if (d.claimIds.length) line("根拠にする主張", claimRead(d), ["Why：根拠"]);
+        if (d.assumptionIds.length) line("依存する前提", assumptionRead(d), ["前提：判断の成立条件"]);
+        line("見直し条件", d.trigger, ["When：再検討の契機"]);
+        if (mode === "full") { line("候補・比較", d.options, ["What：代替案"]); line("リスク・対策", d.risks, ["補助：リスク管理"]); if (d.challengeIds.length) line("関連課題", refs("challenges", d.challengeIds), ["What：対応課題"]); }
+      }
+    }
+    if (rowsFor("actions", bk.id).length) {
+      sec("実行・試行・効果確認");
+      for (const a of rowsFor("actions", bk.id)) {
+        add(L(3), "", `${a.ref}：${a.task || "未記入"}`, ["How：具体策"]);
+        line("区分・作業状態", `${a.kind} ／ ${a.status} ／ 重要度${a.importance}・緊急度${a.urgency}`);
+        line("日程", [a.start ? "開始 " + a.start : "", a.due ? "予定 " + a.due : "", a.completed ? "完了 " + a.completed : ""].filter(filled).join(" ／ "), ["When：実行"]);
+        line("関連", [[a.challengeId, "challenges"], [a.claimId, "claims"], [a.decisionId, "decisions"], [a.noteId, "notes"]].filter(([id]) => id).map(([id, g]) => refOf(g, id)).join("、"));
+        line("完了判定", a.check, ["How：完了確認"]); line("結果・学び", a.result, ["What：結果"]);
+        line("効果確認", [a.effectStatus !== "未確認" ? a.effectStatus : "", a.metricId ? "指標 " + refOf("metrics", a.metricId) : "", a.effectNote].filter(filled).join("\n"), ["補助：効果"]);
+      }
+    }
+  }
+  const warns = checkLinks();
+  if (warns.length) { b.push({ kind: "h2", title: "", text: "要確認の整合性チェック", tags: [], sec: true }); warns.forEach((x) => add("field", "要確認", x)); }
+  // 中身のない章見出し・本の見出しを除去（項目見出しは常に残す）
+  return b.filter((x, i) => {
+    if (!x.sec) return true;
+    const lv = +x.kind[1], nx = b[i + 1];
+    if (!nx) return false;
+    const k = /^h([1-4])$/.exec(nx.kind);
+    return !(k && +k[1] <= lv);
+  });
+}
+function markdown() {
+  return blocks().map((b) => {
+    const tags = showOutputTags && b.tags.length ? " 〔" + b.tags.join(" ／ ") + "〕" : "";
+    const m = /^h([1-4])$/.exec(b.kind);
+    return m ? "#".repeat(+m[1]) + " " + b.text + (+m[1] >= 3 ? tags : "") : b.kind === "field" ? "**" + b.title + "**" + tags + "\n\n" + b.text : b.text;
+  }).join("\n\n") + "\n";
+}
+function aiPrompt() {
+  return `以下は私の読書ノートです。内容を次の方針で整理してください。\n\n方針：\n1. 「著者の記述（引用・要約）」と「私の考え・示唆」を区別して要約する。\n2. 主張ごとに、根拠・著者の前提・反証や限界・私の文脈で成り立つ条件を整理する。\n3. メモ同士の関連、矛盾、根拠が弱い点を指摘し、確認すべき一次資料・追加で読むべき資料を提案する。\n4. 私の判断（取り入れる／保留／不採用）と実行項目について、見落とし・効果確認の方法を指摘する。\n5. ノートに無い内容は補わない。補う場合は「ノート外の情報」と明記し、出典を示す。\n\n---\n\n` + markdown();
+}
+function renderOutput() {
+  $("empty-option").hidden = mode !== "full";
+  $("report").innerHTML = blocks().map((b) => {
+    const m = /^h([1-4])$/.exec(b.kind);
+    return m ? `<h${m[1]}>${esc(b.text)}${showOutputTags && +m[1] >= 3 ? b.tags.map(badge).join("") : ""}</h${m[1]}>` : b.kind === "field" ? `<h5>${label(b.title, showOutputTags ? b.tags : [])}</h5><p>${esc(b.text)}</p>` : `<p class="hint">${esc(b.text)}</p>`;
+  }).join("");
+  const w = checkLinks();
+  $("warnings").innerHTML = w.map((x) => `<li>${esc(x)}</li>`).join("");
+  $("warning-panel").hidden = !w.length; if (w.length) $("warning-panel").open = true;
+  $("warning-count").textContent = w.length ? `要確認 ${w.length}件` : "";
+}
+function download(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = document.createElement("a"); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+async function copyText(text, msg) {
+  try { await navigator.clipboard.writeText(text); toast(msg); }
+  catch { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} ta.remove(); toast(ok ? msg : "コピーできませんでした。Markdown保存を使用してください。"); }
+}
+const safeName = (s) => (s || "reading-note").replace(/[\\/:*?"<>|\s]+/g, "_").slice(0, 40);
+const stamp = () => new Date().toISOString().slice(0, 10);
+function csvCell(v) { let s = String(v ?? "").replace(/\r?\n/g, "\n"); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }
+function csv(rows) { return "\ufeff" + rows.map((r) => r.map(csvCell).join(",")).join("\r\n") + "\r\n"; }
+function csvScope(g) { return scopeMode === "all" || !curBook() ? state[g] : state[g].filter((o) => o.bookId === state.currentBookId); }
+$("report-mode").onchange = (e) => { mode = e.target.value; renderOutput(); };
+$("report-scope").onchange = (e) => { scopeMode = e.target.value; renderOutput(); };
+$("output-tags").onchange = (e) => { showOutputTags = e.target.checked; renderOutput(); };
+$("include-empty").onchange = (e) => { includeEmpty = e.target.checked; renderOutput(); };
+$("copy-md").onclick = () => copyText(markdown(), "Markdownをコピーしました。");
+$("copy-ai").onclick = () => copyText(aiPrompt(), "AI要約用プロンプト（ノート本文付き）をコピーしました。");
+$("save-md").onclick = () => { download(`reading-note_${safeName(curBook()?.title)}_${stamp()}.md`, markdown(), "text/markdown;charset=utf-8"); toast("Markdownの書出しを開始しました。ダウンロード先で保存を確認してください。"); };
+$("print-report").onclick = () => { setView("output"); window.print(); };
+$("note-csv").onclick = () => download(`reading-notes_${stamp()}.csv`, csv([["ID", "本", "ページ", "章・節", "種類", "区分", "引用", "自分の言葉", "条件・限界", "示唆", "疑問", "タグ", "重要度", "原本照合", "関連メモ", "関係の種類"], ...csvScope("notes").map((n) => [n.ref, bookShort(n.bookId), n.page, n.chapter, n.kind, n.origin, n.quote, n.paraphrase, n.conditions, n.implication, n.question, n.tags, n.importance, n.verification, refs("notes", n.relatedNoteIds), n.relatedNoteIds.length ? n.relationType : ""])]), "text/csv;charset=utf-8");
+$("claim-csv").onclick = () => download(`reading-claims_${stamp()}.csv`, csv([["ID", "本", "主張", "根拠", "根拠メモ", "反証・限界", "自分の文脈での成立条件", "検証状態", "確度", "判断理由"], ...csvScope("claims").map((c) => [c.ref, bookShort(c.bookId), c.claim, c.evidence, refs("notes", c.noteIds), c.counter, c.applicability, c.status, c.confidence, c.reason])]), "text/csv;charset=utf-8");
+$("action-csv").onclick = () => download(`reading-actions_${stamp()}.csv`, csv([["ID", "本", "作業内容", "完了判定", "区分", "作業状態", "開始日", "予定日", "完了日", "重要度", "緊急度", "関連判断", "関連する主張", "結果", "効果確認", "効果確認の根拠"], ...csvScope("actions").map((a) => [a.ref, bookShort(a.bookId), a.task, a.check, a.kind, a.status, a.start, a.due, a.completed, a.importance, a.urgency, a.decisionId ? refOf("decisions", a.decisionId) : "", a.claimId ? refOf("claims", a.claimId) : "", a.result, a.effectStatus, a.effectNote])]), "text/csv;charset=utf-8");
+
+/* ---------- 保存設定・JSON ---------- */
+$("settings-btn").onclick = () => { $("save-enabled").checked = state.settings.saveEnabled; $("idb-unavailable").hidden = !idbUnavailable; $("settings").showModal(); };
+$("save-enabled").onchange = async (e) => {
+  state.settings.saveEnabled = e.target.checked;
+  if (e.target.checked) { localPhase = "pending"; revision++; await saveLocal(); }
+  else { const snap = clone(state); await stopSaving(); try { const rec = await dbCommit(snap, baseVersion); baseVersion = rec.version; } catch {} localPhase = "off"; }
+  updateSaveStatus();
+};
+$("delete-stored").onclick = async () => {
+  if (!(await askConfirm("このブラウザに保存した読書ノートを削除します。画面の内容は残りますが、JSONを書き出していない場合は復元できません。", "削除する"))) return;
+  await stopSaving(); state.settings.saveEnabled = false; $("save-enabled").checked = false;
+  try { await dbCommit(clone(state), baseVersion, true); baseVersion = 0; localSavedAt = null; localPhase = "off"; toast("端末内保存を削除し、自動保存をOFFにしました。"); } catch { toast("端末内保存を削除できませんでした。"); }
+  updateSaveStatus();
+};
+$("backup-btn").onclick = () => {
+  const data = JSON.stringify(state, null, 2);
+  download(`reading-framework_${stamp()}.json`, data, "application/json");
+  lastExport = { at: Date.now(), revision }; updateSaveStatus(); toast("JSONの書出しを開始しました。ダウンロード先で保存を確認してください。");
+};
+$("restore-btn").onclick = () => $("json-file").click();
+$("json-file").onchange = async (e) => {
+  const file = e.target.files[0]; e.target.value = ""; if (!file) return;
+  try {
+    const next = validate(JSON.parse(await file.text()));
+    if (!(await askConfirm(`現在の読書ノートをバックアップの内容（${next.books.length}冊）で置き換えます。\n必要なら先にJSON保存で現在の内容を書き出してください。`, "置き換える"))) return;
+    await stopSaving(); state = next; epoch++; storageConflict = false; localPhase = state.settings.saveEnabled ? "pending" : "off";
+    renderAll(); touch(); toast("JSONを復元しました。");
+  } catch (err) { toast("復元できませんでした：" + err.message); }
+};
+$("reload-latest").onclick = async () => {
+  try { const rec = await dbGet(); if (rec) { state = validate(rec.data); baseVersion = rec.version; localSavedAt = rec.savedAt; } storageConflict = false; localPhase = "saved"; epoch++; renderAll(); updateSaveStatus(); }
+  catch { toast("最新の保存内容を読み込めませんでした。"); }
+};
+window.addEventListener("beforeunload", (e) => { if (dirty && (!state.settings.saveEnabled || idbUnavailable || storageConflict)) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- 起動 ---------- */
+(async function init() {
+  buildStatic();
+  try {
+    const rec = await dbGet();
+    if (rec) { state = validate(rec.data); baseVersion = rec.version; localSavedAt = rec.savedAt; localPhase = state.settings.saveEnabled ? "saved" : "off"; }
+    else localPhase = "pending";
+  } catch (err) { idbUnavailable = true; }
+  renderAll(); updateSaveStatus(); setView("define");
+  document.body.classList.remove("loading");
+  if (!idbUnavailable && localPhase === "pending") touch();
+})();
+
+</script><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http")){addEventListener("load",()=>{try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}})}</script></body></html>
