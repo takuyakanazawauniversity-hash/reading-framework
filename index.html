@@ -18,7 +18,7 @@
 .table-scroll td select{min-width:110px}
 @media(max-width:1000px){.quick,.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.quick .qa-text{grid-column:1/-1}}
 @media(max-width:620px){.quick,.filters{grid-template-columns:minmax(0,1fr)}.inline{width:100%}.inline select{max-width:none;flex:1}}
-</style></head><body class="loading"><div class="shell"><aside><div class="brand">Reading<br/> Framework<small>READING NOTE WORKSPACE / V1.1</small></div><nav aria-label="作業画面" class="nav"><button class="active" data-view="define"><b>01</b>本の定義</button><button data-view="input"><b>02</b>抜き書き・メモ</button><button data-view="analyze"><b>03</b>理解・判断・実行</button><button data-view="output"><b>04</b>アウトプット</button></nav><div class="aside-note"><strong>主張と解釈を、混ぜない。</strong><p>著者の記述と自分の考えを分ける。<br/>主張と、成り立つ条件を分ける。<br/>実行と、効果の確認を分ける。</p><p>緑：5W1Hの問い<br/>金：判断・前提などの補助概念</p></div></aside><div class="workspace"><header class="topbar"><div class="top-title">読書ノート v1.1 ／ <span id="project-name">新しい本</span><br/><span class="status" id="save-status">端末内保存：確認中</span><br/><span class="status" id="json-status">JSON：未書出し</span></div><div class="toolbar"><label class="inline">対象の本 <select id="book-select" aria-label="対象の本"></select></label><button id="add-book">＋ 新しい本</button><button id="settings-btn">保存設定</button><button id="backup-btn">JSON保存</button><button id="restore-btn">JSON復元</button></div><div class="toast" hidden="" id="toast" role="status"></div></header><div class="notice" hidden="" id="storage-conflict" role="status">他のタブで同じ読書ノートが更新または削除されたため、自動保存を停止しました。画面の編集内容は保持しています。JSON保存で書き出すか、最新を開き直してください。<div class="toolbar"><button id="reload-latest">保存済みの最新を開く</button></div></div><main>
+#capture .strip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}#capture input[type=checkbox]{width:auto}#capture button[aria-pressed=true]{background:#235442;color:white}#qa-text{min-height:130px;font-size:16px}#qa-page,#chapter{width:145px;flex:1;min-width:110px}.reading{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}.remark{border-left:3px solid #8aa894;padding:10px;background:#f2f6f1}#capture summary,#notes summary{cursor:pointer;color:#35614a}#notes article{margin-top:12px}</style></head><body class="loading"><div class="shell"><aside><div class="brand">Reading<br/> Framework<small>READING NOTE WORKSPACE / V2.0</small></div><nav aria-label="作業画面" class="nav"><button class="active" data-view="define"><b>01</b>本の定義</button><button data-view="input"><b>02</b>抜き書き・メモ</button><button data-view="analyze"><b>03</b>理解・判断・実行</button><button data-view="output"><b>04</b>アウトプット</button></nav><div class="aside-note"><strong>主張と解釈を、混ぜない。</strong><p>著者の記述と自分の考えを分ける。<br/>主張と、成り立つ条件を分ける。<br/>実行と、効果の確認を分ける。</p><p>緑：5W1Hの問い<br/>金：判断・前提などの補助概念</p></div></aside><div class="workspace"><header class="topbar"><div class="top-title">読書ノート v1.1 ／ <span id="project-name">新しい本</span><br/><span class="status" id="save-status">端末内保存：確認中</span><br/><span class="status" id="json-status">JSON：未書出し</span></div><div class="toolbar"><label class="inline">対象の本 <select id="book-select" aria-label="対象の本"></select></label><button id="add-book">＋ 新しい本</button><button id="settings-btn">保存設定</button><button id="backup-btn">JSON保存</button><button id="restore-btn">JSON復元</button></div><div class="toast" hidden="" id="toast" role="status"></div></header><div class="notice" hidden="" id="storage-conflict" role="status">他のタブで同じ読書ノートが更新または削除されたため、自動保存を停止しました。画面の編集内容は保持しています。JSON保存で書き出すか、最新を開き直してください。<div class="toolbar"><button id="reload-latest">保存済みの最新を開く</button></div></div><main>
 <section class="view" id="view-define"><div class="eyebrow">01 / DEFINE</div><h1>読む前に、問い・期待・範囲を置く。</h1><p class="lead">読書の前に「何を知りたいか」「今どこまで分かっているか」を残します。読後に何が変わったかを確かめる基準になります。対応しない概念には金色の補助ラベルを付け、無理に分類しません。</p><details class="panel" id="legend"><summary>5W1H対応表・入力前の確認ガイド（任意）</summary><div id="legend-content"></div><p class="hint">記入数・網羅率を理解度や品質とはみなしません。必要な問いだけ使ってください。</p></details>
 <div id="define-all"></div>
 <div id="define-one">
@@ -27,9 +27,9 @@
 <div class="panel gold"><div class="section-head"><h2>読書の成果指標 <span class="badge">What：評価対象</span><span class="badge">How：測定</span><span class="badge extra">補助：How much・基準</span></h2><button data-add="metrics">＋ 指標</button></div><p class="hint" style="margin-bottom:14px">「読んだ」ではなく「何ができる・説明できるようになれば意味があったか」を数値や行動で置きます。現状値・目標値・判定条件・確認方法を一元管理し、自動の合否判定は行いません。</p><div id="metrics"></div></div>
 <div class="panel"><h2>範囲・条件・前提</h2><div class="grid" id="book-boundary"></div><div class="notice sage"><strong>範囲</strong>＝どこまで読むか。<strong>制約</strong>＝守るべき制限（期限・時間）。<strong>前提</strong>＝読みを成立させるために置く条件。著者が置いている前提と、自分が置いている前提は区別します。</div><details id="assumptions-details"><summary>前提条件の表 <span class="badge extra">補助：前提</span>（任意）</summary><p class="hint" style="margin-bottom:14px">「自分の前提」は読み手が置いている条件（例：自社の使用条件は本の想定と同じ）。「著者の前提」は主張が成り立つために著者が置いている条件です。</p><div id="assumptions"></div><button class="small" data-add="assumptions">＋ 前提</button></details></div>
 </div></section>
-<section class="view" hidden="" id="view-input"><div class="eyebrow">02 / INPUT</div><h1>根拠と、使える条件を残す。</h1><p class="lead">原文の引用・著者の要約・自分の考えを区別して書き留めます。自分への示唆は、著者の主張とは別欄です。</p>
-<div class="panel sage"><div class="section-head"><h2>クイック追加</h2></div><div class="quick"><label class="field"><span class="field-label">ページ・位置<span class="badge">Where：出典</span></span><input id="qa-page" type="text" placeholder="例：p.42 ／ 3章"/></label><label class="field"><span class="field-label">種類<span class="badge">What：内容</span></span><select id="qa-kind"></select></label><label class="field"><span class="field-label">区分<span class="badge">Who：誰の言葉か</span></span><select id="qa-origin"></select></label><label class="field qa-text"><span class="field-label">短い引用／メモ</span><textarea id="qa-text" placeholder="原文は短く。Ctrl+Enter（Mac：Cmd+Enter）で追加"></textarea></label><button class="primary" id="qa-add">追加</button></div><p class="hint">「著者の記述（引用）」は引用欄、それ以外は自分の言葉の欄に入ります。詳細（条件・示唆・関連）は追加後のカードで記入します。</p></div>
-<div class="panel"><div class="section-head"><h2>抜き書き・メモ</h2><button data-add="notes">＋ 空のカード</button></div><div class="filters"><label class="field"><span class="field-label">検索</span><input id="f-text" type="search" placeholder="引用・メモ・タグ"/></label><label class="field"><span class="field-label">種類</span><select id="f-kind"></select></label><label class="field"><span class="field-label">区分</span><select id="f-origin"></select></label><label class="field"><span class="field-label">原本照合</span><select id="f-ver"></select></label><label class="field"><span class="field-label">並び順</span><select id="f-sort"><option value="input">入力順</option><option value="page">ページ順</option><option value="imp">重要度順</option></select></label></div><div class="status" id="note-count"></div></div>
+<section class="view" hidden id="view-input"><div class="eyebrow">02 / READING NOTES</div><h1>読書メモ</h1>
+<div class="panel" id="capture"><div class="strip" id="sources"></div><div class="strip"><input id="qa-page" placeholder="ページ・位置" aria-label="位置"><input id="chapter" placeholder="章（次回も保持）" aria-label="章"></div><textarea id="qa-text" aria-label="本文" placeholder="気になった内容を記録…"></textarea><details id="extras"><summary>コメント・目印を追加</summary><textarea id="remark" placeholder="自分のコメント" aria-label="コメント"></textarea><div class="strip" id="flags"></div></details><div class="section-head"><small id="draftHint"></small><button class="primary" id="qa-add">＋ メモを追加</button></div><select hidden id="qa-kind"></select><select hidden id="qa-origin"></select></div>
+<div class="panel"><div class="section-head"><h2>メモ一覧</h2><select id="flagFilter" aria-label="目印" style="width:auto"><option value="">目印：すべて</option></select></div><div class="filters"><label class="field"><span class="field-label">検索</span><input id="f-text" type="search" placeholder="引用・メモ・タグ"/></label><label hidden><span>種類</span><select id="f-kind"></select></label><label class="field"><span class="field-label">区分</span><select id="f-origin"></select></label><label hidden><span>原本照合</span><select id="f-ver"></select></label><label class="field"><span class="field-label">並び順</span><select id="f-sort"><option value="input">新しい順</option><option value="page">ページ順</option><option value="imp">重要度順</option></select></label></div><div class="status" id="note-count"></div></div>
 <div id="notes"></div></section>
 <section class="view" hidden="" id="view-analyze"><div class="eyebrow">03 / ANALYZE → DECIDE → ACT</div><h1>主張を点検し、使うかを決める。</h1><p class="lead">Whyは「読む目的」「著者の根拠」「取り入れる理由」を区別します。著者の主張が成り立つ条件と、自分の文脈で成り立つ条件も分けて管理します。</p>
 <div class="panel sage"><h2>共通の出発点 <span class="badge extra">参照のみ</span></h2><div class="read" id="context"></div><button class="small" data-jump="define">本の定義を編集</button></div>
@@ -68,7 +68,7 @@ const EFFECT = ["未確認", "確認中", "効果あり", "効果限定的", "�
 const BOOK_STATUS = ["積読", "読書中", "読了", "再読予定", "中断"];
 
 const templates = {
-  books: () => ({ title: "", author: "", publisher: "", year: "", isbn: "", genre: "", format: "紙", status: "読書中", startDate: "", endDate: "",
+  books: () => ({ readingDraft:"", title: "", author: "", publisher: "", year: "", isbn: "", genre: "", format: "紙", status: "読書中", startDate: "", endDate: "",
     purpose: "", question: "", prior: "", unknowns: "", target: "", scope: "", constraints: "", context: "",
     authorQuestion: "", authorClaim: "", structure: "", summary: "", change: "", blind: "", value: "未評価", valueReason: "" }),
   metrics: () => ({ bookId: "", name: "", current: "", target: "", unit: "", criterion: "", method: "", due: "" }),
@@ -292,6 +292,7 @@ function visibleNotes() {
   if (q) list = list.filter((n) => [n.quote, n.paraphrase, n.implication, n.conditions, n.question, n.tags, n.page, n.chapter].join("\n").toLowerCase().includes(q));
   if (filters.sort === "page") list = [...list].sort((a, b) => pageNum(a.page) - pageNum(b.page));
   if (filters.sort === "imp") list = [...list].sort((a, b) => IMP.indexOf(a.importance) - IMP.indexOf(b.importance));
+  if(filters.sort==="input")list.reverse(); if($("flagFilter").value)list=list.filter(n=>n.tags.includes($("flagFilter").value));
   return list;
 }
 function noteCard(n) {
@@ -300,7 +301,7 @@ function noteCard(n) {
 function renderNotes() {
   const all = scoped("notes"), list = visibleNotes();
   $("note-count").textContent = `${list.length}件を表示（この範囲の全${all.length}件）。件数は理解度や網羅率を示すものではありません。`;
-  $("notes").innerHTML = list.length ? list.map(noteCard).join("") : empty(all.length ? "条件に合うメモがありません。" : "クイック追加またはカードの追加から、メモを書き留めてください。");
+  $("notes").innerHTML=list.map(n=>`<div class="panel"><div class="section-head"><strong>${esc(n.origin)}　${esc(n.page)} ${esc(n.chapter)}</strong><small>${esc(n.tags)} · ${esc(n.ref)}</small></div>${n.quote?'<p class="reading">「'+esc(n.quote)+'」</p>':''}<p class="reading">${esc(n.paraphrase)}</p>${n.implication?'<p class="reading remark">自分のコメント｜'+esc(n.implication)+'</p>':''}<details ontoggle="if(!this.open)renderNotes()"><summary>編集・詳細</summary>${noteCard(n)}</details></div>`).join("")||empty("表示するメモはありません。");
 }
 function renderClaims() {
   const list = scoped("claims");
@@ -375,7 +376,7 @@ const renderers = {
 };
 function renderLists() { groups.forEach((g) => renderers[g]()); }
 function renderAll() {
-  buildStatic(); renderBookSelect(); renderDefine(); renderOverview(); renderLists(); renderContext(); headline();
+  buildStatic(); renderBookSelect(); renderDefine(); renderOverview(); renderLists(); renderContext(); headline(); restoreDraft();
   $("save-enabled").checked = state.settings.saveEnabled;
   if (view === "output") renderOutput();
 }
@@ -506,10 +507,21 @@ document.addEventListener("click", (e) => {
   if (t.dataset.delete) deleteItem(t.dataset.delete, t.dataset.id);
 });
 $("add-book").onclick = addBook;
+const marks=["重要","疑問","違和感","発見","関連","再読"], fields=["qa-page","chapter","qa-text","remark","qa-origin"];
+$("flags").innerHTML=marks.map(m=>'<label><input type="checkbox" value="'+m+'"> '+m+'</label>').join("");
+marks.forEach(m=>$("flagFilter").add(new Option(m,m)));$("flagFilter").onchange=renderNotes;
+const checks=()=>Array.from($("flags").querySelectorAll("input"));
+function paint(){ $("sources").innerHTML=["引用","要約","自分の考え"].map((v,i)=>'<button aria-pressed="'+($("qa-origin").selectedIndex===i)+'" data-src="'+i+'">'+v+'</button>').join(""); }
+$("sources").onclick=e=>{if(e.target.dataset.src!=null){$("qa-origin").selectedIndex=+e.target.dataset.src;paint();draft()}};
+function draft(){const b=curBook();if(!b)return;b.readingDraft=JSON.stringify([...fields.map(id=>$(id).value),checks().map(x=>x.checked)]);touch()}
+$("capture").oninput=draft;
+function restoreDraft(){let d=[];try{const x=JSON.parse(curBook()?.readingDraft);if(Array.isArray(x))d=x}catch{}fields.forEach((id,i)=>$(id).value=typeof d[i]==="string"?d[i]:i===4?ORIGIN[1]:"");checks().forEach((x,i)=>x.checked=!!d[5]?.[i]);$("extras").open=!!d[3]||checks().some(x=>x.checked);$("capture").hidden=!curBook();$("draftHint").textContent="Ctrl / ⌘ + Enter で追加";paint()}
 function quickAdd() {
   const text = $("qa-text").value.trim(); if (!text) { toast("引用またはメモを入力してください。"); return; }
   const origin = $("qa-origin").value, isQuote = origin === "著者の記述（引用）";
-  addItem("notes", { page: $("qa-page").value.trim(), kind: $("qa-kind").value, origin, quote: isQuote ? text : "", paraphrase: isQuote ? "" : text });
+  if(!curBook())return;const tags=checks().filter(x=>x.checked).map(x=>x.value);
+  addItem("notes",{page:$("qa-page").value.trim(),chapter:$("chapter").value,origin,quote:isQuote?text:"",paraphrase:isQuote?"":text,implication:$("remark").value,tags:tags.join(" "),importance:tags.includes("重要")?"高":"中"});
+  curBook().readingDraft=JSON.stringify(["",$("chapter").value]);restoreDraft();toast("メモを追加しました");
   $("qa-text").value = "";
   renderers.notes(); syncBacklinks(); touch(); $("qa-text").focus();
 }
