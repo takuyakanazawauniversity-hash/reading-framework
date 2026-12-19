@@ -21,6 +21,16 @@ textarea{line-height:2;background:transparent;padding:16px 6px}#memo{margin:10px
 #info{background:#f7f6f0ed;color:#48675c;text-align:right}main>footer button,main>footer a{font-size:13px;color:#53675f;background:transparent}main>footer a{margin-left:auto}
 @media(max-width:680px){header{font-size:19px;padding:16px 14px}header small{font-size:11px;letter-spacing:0}main{padding:4px 13px 30px}#tabs{gap:0;justify-content:space-between;margin-bottom:18px}#tabs button{padding:12px 2px;font-size:clamp(12px,3.4vw,14px)}h1{font-size:25px}section{margin-bottom:14px}section aside{margin-left:auto}#picker{max-width:37vw!important;padding:4px}#current .cover{display:none}form,article{padding:16px}#addBook{display:grid;grid-template-columns:1fr;gap:10px}input,select{font-size:16px;width:100%;min-width:0}input[type=checkbox]{width:auto;min-height:0}#books .row{gap:10px}#books strong{font-size:16px}#books button{padding:5px 9px}#f aside,#types{width:100%}#types button{flex:1 0 auto;padding:6px}#f footer aside{margin-left:auto}#q{flex:1}#filter{width:112px}#empty{padding:26px 10px}#empty svg{width:120px}#layout>article .row{display:grid;grid-template-columns:1fr auto}#refs{max-height:45vh}}
 #tags input{min-height:0}
+@font-face{font-family:"Noto Sans JP";src:url("./NotoSansJP.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+body{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;font-size:clamp(1rem,.95rem + .25vw,1.0625rem);line-height:1.85;-webkit-font-smoothing:antialiased}
+header,small,h1,h2,#books strong,button,input,textarea,select{font-family:inherit}
+header{font-weight:530;letter-spacing:.005em}header small{letter-spacing:.04em;font-weight:400}
+h1,h2,#books strong{letter-spacing:.03em;line-height:1.5;font-weight:620}
+h1{font-size:clamp(26px,2vw + 10px,34px);font-weight:680}
+h2{font-size:clamp(18px,1rem + .45vw,22px)}
+#tabs button,button{font-weight:500}#tabs button.active,#save,#addBook button{font-weight:620}
+#writing,#sheet,#list article p,textarea{line-height:1.85;letter-spacing:.015em}
+@media(max-width:420px){header{font-size:17px}header small{font-size:10px}}
 </style><meta name="theme-color" content="#123c34"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <template id="emptyShelf"><div id="empty">書名を入力すると、ここに本が並びます。</div></template>
 <header>Reading Framework<aside><small>V2.0　読書ノート</small></aside></header>
