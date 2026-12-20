@@ -1,0 +1,20 @@
+:root{--green:#164d40;--line:#dde6de;--paper:#fff}
+body{background:#fdfefb;color:#253830}
+header{background:#eff3ed;border-bottom:1px solid var(--line);color:var(--green);font-size:20px;font-weight:650;gap:16px;padding-block:17px}
+header small{color:#466659;opacity:1;font-size:13px}
+.os-home{color:#164d40;text-decoration:none;font-size:14px;font-weight:500;padding-right:16px;border-right:1px solid #c5d5ca}
+.os-home:hover{text-decoration:underline}
+main{padding-top:14px}
+#tabs{border-color:var(--line);margin-bottom:26px}
+#tabs button.active{color:var(--green);border-color:var(--green)}
+h1,h2,#books strong{color:var(--green);letter-spacing:-.025em}
+form,article,#books article{box-shadow:none;border-radius:8px;border-color:var(--line)}
+#addBook{background:#eff3ed;padding:18px}
+#addBook input,input,select{background:white;border-color:#d0ddd4;border-radius:6px}
+#books article{border-width:0 0 1px;border-radius:0;padding:18px 8px;background:none}
+#books article:hover{background:#f2f6f1}
+button,#types{border-radius:6px}#types{background:#edf3ed}button.active,#save,#addBook button{background:var(--green);border-color:var(--green);color:white}
+#f:focus-within{border-color:#709886}#memo{min-height:180px;line-height:1.95}
+#info{background:#fdfefbf5;color:#345749}#writing,#sheet{line-height:1.95}
+:focus-visible{outline:2px solid #739e87}
+@media(max-width:680px){header{padding:13px 14px;gap:6px 12px;font-size:17px}.os-home{font-size:12px;padding-right:10px}header aside{display:none}#tabs button{padding-inline:2px;font-size:13px}#addBook{padding:13px;gap:9px}#addBook input{min-width:0}input,textarea,select{font-size:16px}#memo{min-height:150px}#f{padding:14px}}

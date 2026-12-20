@@ -31,9 +31,9 @@ h2{font-size:clamp(18px,1rem + .45vw,22px)}
 #tabs button,button{font-weight:500}#tabs button.active,#save,#addBook button{font-weight:620}
 #writing,#sheet,#list article p,textarea{line-height:1.85;letter-spacing:.015em}
 @media(max-width:420px){header{font-size:17px}header small{font-size:10px}}
-</style><meta name="theme-color" content="#123c34"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+</style><link rel="stylesheet" href="pine.css"><meta name="theme-color" content="#164d40"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <template id="emptyShelf"><div id="empty">書名を入力すると、ここに本が並びます。</div></template>
-<header>Reading Framework<aside><small>V2.0　読書ノート</small></aside></header>
+<header><a class="os-home" href="https://personal-os-jp.pplx.app/">‹ Personal OS</a>Reading Framework<aside><small>V2.0　読書ノート</small></aside></header>
 <main><div id="tabs"></div><section><h1 id="heading">本棚</h1><aside class="row" id="current"><select id="picker" style="max-width:230px" aria-label="書籍"></select></aside></section>
 <div id="shelf"><form class="row" id="addBook"><input required id="bookTitle" placeholder="書名" aria-label="書名"><input id="author" placeholder="著者（任意）" aria-label="著者"><button class="active">＋ 本を追加</button></form><nav class="row"><h2>登録した本</h2><input type="search" id="findBook" placeholder="書名・著者を検索"></nav><div id="books"></div><div id="meta"></div></div>
 <div id="capture" hidden>
